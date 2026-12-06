@@ -12,7 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { PUZZLES } from "@/data/puzzles";
-import { INTENT_LABELS, PILLAR_LABELS, scorePoint } from "@/lib/scoring";
+import { INTENT_LABELS, scorePoint } from "@/lib/scoring";
 import { BroadcastCourtStage, type StagePhase } from "./BroadcastCourtStage";
 import { EndScreen } from "./EndScreen";
 import { LandingHero } from "./LandingHero";
@@ -209,11 +209,14 @@ export function CourtIQApp() {
               <span className="font-mono text-xs font-bold text-[#D4FF2A] tabular-nums shrink-0">
                 0{puzzle.index} / 0{PUZZLES.length}
               </span>
-              <span className="hidden md:inline text-xs font-medium text-slate-200 truncate">
-                {puzzle.matchLabel} · {puzzle.tournament} {puzzle.year}
+              <span className="text-xs font-medium text-slate-200 truncate">
+                {puzzle.matchLabel}
+                <span className="hidden md:inline text-slate-400">
+                  {" "}· {puzzle.tournament} {puzzle.year}
+                </span>
               </span>
               <span
-                className={`rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider shrink-0 ${SURFACE_BADGE[puzzle.surface]}`}
+                className={`hidden sm:inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider shrink-0 ${SURFACE_BADGE[puzzle.surface]}`}
               >
                 {puzzle.surface}
               </span>
@@ -257,26 +260,8 @@ export function CourtIQApp() {
       </header>
 
       {/* Main Content Stage */}
-      <div className="max-w-7xl w-full mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex-1 flex flex-col gap-2.5">
-        {/* Compact Match Context Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-base sm:text-lg font-bold text-white tracking-tight">
-              {puzzle.title}
-            </h1>
-            <span className="rounded-md border border-slate-800 bg-[#0D141E] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-              {puzzle.difficultyTag}
-            </span>
-            <span className="rounded-md border border-slate-800 bg-[#0D141E] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#38BDF8]">
-              {PILLAR_LABELS[puzzle.pillar]}
-            </span>
-          </div>
-          <span className="md:hidden font-mono text-[11px] text-slate-400">
-            {puzzle.matchLabel} · {puzzle.tournament} {puzzle.year}
-          </span>
-        </div>
-
-        {/* Desktop 12-Col Grid: Broadcast Video (8 cols) + Tactical Console & 2D Radar (4 cols) */}
+      <div className="max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-4 flex-1 flex flex-col gap-3">
+        {/* Desktop 12-Col Grid: Broadcast Video (8 cols) + 2D Radar (4 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
           {/* Left: Real Broadcast Video + Perspective Homography Overlay */}
           <div className="lg:col-span-8 flex flex-col gap-2.5">
@@ -307,18 +292,18 @@ export function CourtIQApp() {
                       {currentResult.tookBait ? (
                         <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF4D5A]/50 bg-[#FF4D5A]/15 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FF4D5A]">
                           <AlertTriangle className="h-3.5 w-3.5" />
-                          You Took the Bait!
+                          Took the Bait
                         </span>
                       ) : currentResult.verdict === "tour_read" ? (
                         <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#22C55E]/50 bg-[#22C55E]/15 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#4ADE80]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          Tour-Level Read
+                          Tour Read
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FBBF24]">
                           <Target className="h-3.5 w-3.5" />
                           {currentResult.verdict === "close"
-                            ? "Close Read"
+                            ? "Close"
                             : "Off Target"}
                         </span>
                       )}
@@ -326,7 +311,7 @@ export function CourtIQApp() {
                       {currentResult.speedReadBonus && (
                         <span className="inline-flex items-center gap-1 rounded-md border border-[#D4FF2A]/40 bg-[#D4FF2A]/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#D4FF2A]">
                           <Zap className="h-3 w-3" />
-                          Instant Read
+                          Instant
                         </span>
                       )}
                     </div>
@@ -334,15 +319,14 @@ export function CourtIQApp() {
                     <span className="font-mono text-[11px] text-slate-400 tabular-nums">
                       {currentResult.distanceToOptimalMeters <= 0.6
                         ? "Dead center"
-                        : `${currentResult.distanceToOptimalMeters.toFixed(1)}m off target`}
-                      {" · "}
-                      {currentResult.intentMatched ? (
-                        <span className="text-[#4ADE80]">Intent matched</span>
-                      ) : (
-                        <span className="text-[#FBBF24]">
-                          Pro chose{" "}
-                          {INTENT_LABELS[puzzle.optimalIntent].shortLabel}
-                        </span>
+                        : `${currentResult.distanceToOptimalMeters.toFixed(1)}m off`}
+                      {!currentResult.intentMatched && (
+                        <>
+                          {" · "}
+                          <span className="text-[#FBBF24]">
+                            Pro: {INTENT_LABELS[puzzle.optimalIntent].shortLabel}
+                          </span>
+                        </>
                       )}
                     </span>
                   </div>
@@ -369,10 +353,10 @@ export function CourtIQApp() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#D4FF2A] px-4 py-2 min-h-[40px] font-display text-xs sm:text-sm font-bold text-[#070B10] shadow-[0_0_20px_rgba(212,255,42,0.22)] hover:bg-[#e1ff66] active:scale-[0.98] transition cursor-pointer shrink-0"
                     >
                       {screen === "review"
-                        ? "Return to Final Score"
+                        ? "Back to Score"
                         : pointIndex + 1 < PUZZLES.length
-                          ? `Next Point (0${pointIndex + 2}/0${PUZZLES.length})`
-                          : "See Final Rating"}
+                          ? "Next"
+                          : "Finish"}
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -380,46 +364,39 @@ export function CourtIQApp() {
               </section>
             ) : (
               /* Pre-reveal Decision Panel */
-              <section className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3.5 sm:p-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  {/* Compact 3-pill Shot Intent selector (>= 44px touch targets) */}
-                  <div className="flex flex-col gap-1.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                      Shot Intent
-                    </span>
-                    <div
-                      className="flex flex-wrap items-center gap-1.5"
-                      role="radiogroup"
-                      aria-label="Shot intent"
-                    >
-                      {SHOT_INTENTS.map((intent) => {
-                        const active = pickedIntent === intent;
-                        return (
-                          <button
-                            key={intent}
-                            type="button"
-                            role="radio"
-                            aria-checked={active}
-                            onClick={() => setPickedIntent(intent)}
-                            className={`min-h-[44px] rounded-lg border px-3.5 py-2.5 font-mono text-xs font-semibold transition cursor-pointer ${
-                              active
-                                ? "border-[#D4FF2A] bg-[#D4FF2A]/15 text-[#D4FF2A]"
-                                : "border-slate-700/80 bg-[#070B10] text-slate-300 hover:border-slate-500 hover:text-white"
-                            }`}
-                          >
-                            {INTENT_LABELS[intent].label}
-                          </button>
-                        );
-                      })}
-                    </div>
+              <section className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div
+                    className="flex flex-wrap items-center gap-1.5"
+                    role="radiogroup"
+                    aria-label="Shot intent"
+                  >
+                    {SHOT_INTENTS.map((intent) => {
+                      const active = pickedIntent === intent;
+                      return (
+                        <button
+                          key={intent}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => setPickedIntent(intent)}
+                          className={`min-h-[44px] rounded-lg border px-3.5 py-2.5 font-mono text-xs font-semibold transition cursor-pointer ${
+                            active
+                              ? "border-[#D4FF2A] bg-[#D4FF2A]/15 text-[#D4FF2A]"
+                              : "border-slate-700/80 bg-[#070B10] text-slate-300 hover:border-slate-500 hover:text-white"
+                          }`}
+                        >
+                          {INTENT_LABELS[intent].shortLabel}
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  {/* Lock In Shot CTA */}
                   <button
                     type="button"
                     disabled={!isFrozen || !pickedCourt}
                     onClick={handleLockIn}
-                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-display text-sm font-bold transition shrink-0 ${
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-display text-sm font-bold transition shrink-0 ${
                       isFrozen && pickedCourt
                         ? "bg-[#D4FF2A] text-[#070B10] shadow-[0_0_24px_rgba(212,255,42,0.25)] hover:bg-[#e1ff66] active:scale-[0.98] cursor-pointer"
                         : "border border-slate-800 bg-slate-900/70 text-slate-500 cursor-not-allowed"
@@ -429,16 +406,16 @@ export function CourtIQApp() {
                       pickedCourt ? (
                         <>
                           <Flame className="h-4 w-4" />
-                          Lock In Shot
+                          Lock In
                         </>
                       ) : (
                         <>
                           <Crosshair className="h-4 w-4" />
-                          Click Court First
+                          Click Court
                         </>
                       )
                     ) : (
-                      <span>Watch Rally Build-Up…</span>
+                      <span>Watching…</span>
                     )}
                   </button>
                 </div>

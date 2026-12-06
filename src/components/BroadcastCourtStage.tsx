@@ -486,33 +486,23 @@ export function BroadcastCourtStage({
 
   const speedBadge =
     phase === "playing_fast"
-      ? { text: "1.00× LIVE", cls: "border-slate-700 bg-[#070B10]/85 text-slate-200" }
+      ? { text: "1.0×", cls: "border-slate-700 bg-[#070B10]/80 text-slate-200" }
       : phase === "slow_mo"
         ? {
-            text: `${playbackSpeed.toFixed(2)}× SLOW-MO`,
-            cls: "border-[#38BDF8]/50 bg-[#070B10]/90 text-[#38BDF8]",
+            text: `${playbackSpeed.toFixed(2)}×`,
+            cls: "border-[#38BDF8]/50 bg-[#070B10]/85 text-[#38BDF8]",
           }
         : phase === "frozen"
           ? {
-              text: "FREEZE · CONTACT",
+              text: "FREEZE",
               cls: "border-[#D4FF2A]/60 bg-[#D4FF2A]/15 text-[#D4FF2A]",
             }
-          : phase === "reveal_frozen"
+          : phase === "reveal_playing"
             ? {
-                text: "HAWK-EYE REVEAL",
-                cls: "border-[#D4FF2A]/60 bg-[#070B10]/90 text-[#D4FF2A]",
+                text: isSlowMoReplay ? "0.42×" : `${playbackSpeed.toFixed(2)}×`,
+                cls: "border-[#22C55E]/50 bg-[#070B10]/85 text-[#22C55E]",
               }
-            : phase === "reveal_playing"
-              ? {
-                  text: isSlowMoReplay
-                    ? "0.42× SLOW-MO REPLAY"
-                    : `${playbackSpeed.toFixed(2)}× UNFREEZE`,
-                  cls: "border-[#22C55E]/50 bg-[#070B10]/90 text-[#22C55E]",
-                }
-              : {
-                  text: "POINT COMPLETE",
-                  cls: "border-slate-700 bg-[#070B10]/85 text-slate-300",
-                };
+            : null;
 
   const activeTelemetryPt = hoverCourt ?? pickedCourt;
 
@@ -834,20 +824,22 @@ export function BroadcastCourtStage({
             className="pointer-events-none absolute z-15 overflow-hidden"
             aria-hidden="true"
           >
-            {/* Striker Name Tag */}
-            <span
-              style={{
-                left: `${Math.max(12, Math.min(88, geometry.strikerUV.u * 100))}%`,
-                top: `${Math.max(10, Math.min(90, geometry.strikerUV.v * 100))}%`,
-                transform:
-                  puzzle.targetHalf === "far"
-                    ? "translate(-50%, 8px)"
-                    : "translate(-50%, calc(-100% - 8px))",
-              }}
-              className="absolute whitespace-nowrap rounded border border-[#D4FF2A]/55 bg-[#070B10]/90 px-1 sm:px-1.5 py-0.5 font-mono text-[9px] sm:text-[11px] font-bold leading-none tracking-wider text-[#D4FF2A] shadow-md"
-            >
-              {puzzle.strikerName.toUpperCase()}
-            </span>
+            {/* Striker Name Tag (only while frozen so it's clear who's hitting) */}
+            {isFrozenPickable && (
+              <span
+                style={{
+                  left: `${Math.max(12, Math.min(88, geometry.strikerUV.u * 100))}%`,
+                  top: `${Math.max(10, Math.min(90, geometry.strikerUV.v * 100))}%`,
+                  transform:
+                    puzzle.targetHalf === "far"
+                      ? "translate(-50%, 8px)"
+                      : "translate(-50%, calc(-100% - 8px))",
+                }}
+                className="absolute whitespace-nowrap rounded border border-[#D4FF2A]/55 bg-[#070B10]/90 px-1 sm:px-1.5 py-0.5 font-mono text-[9px] sm:text-[11px] font-bold leading-none tracking-wider text-[#D4FF2A] shadow-md"
+              >
+                {puzzle.strikerName.toUpperCase()}
+              </span>
+            )}
 
             {/* Reveal Zone Labels */}
             {isReveal && (
@@ -860,7 +852,7 @@ export function BroadcastCourtStage({
                   }}
                   className="absolute whitespace-nowrap rounded bg-[#FF4D5A] px-1 sm:px-1.5 py-0.5 font-mono text-[9px] sm:text-[11px] font-extrabold leading-none tracking-wider text-[#070B10] shadow-md"
                 >
-                  {result?.tookBait ? "TOOK THE BAIT" : "TRAP ZONE"}
+                  {result?.tookBait ? "BAIT" : "TRAP"}
                 </span>
 
                 <span
@@ -871,7 +863,7 @@ export function BroadcastCourtStage({
                   }}
                   className="absolute whitespace-nowrap rounded bg-[#D4FF2A] px-1 sm:px-1.5 py-0.5 font-mono text-[9px] sm:text-[11px] font-extrabold leading-none tracking-wider text-[#070B10] shadow-md"
                 >
-                  PRO TARGET
+                  PRO
                 </span>
               </>
             )}
@@ -890,35 +882,39 @@ export function BroadcastCourtStage({
                     : "border-[#38BDF8]"
                 }`}
               >
-                YOUR PICK
+                YOU
               </span>
             )}
           </div>
         )}
 
-        {/* Top-Left Broadcast Speed & Phase Telemetry Pill */}
-        <div className="pointer-events-none absolute left-2.5 top-2.5 z-20 flex flex-wrap items-center gap-1.5">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] backdrop-blur-md tabular-nums ${speedBadge.cls}`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                phase === "frozen" || phase === "reveal_frozen"
-                  ? "bg-[#D4FF2A]"
-                  : "bg-current animate-pulse"
-              }`}
-            />
-            {speedBadge.text}
-          </span>
+        {/* Top-Left Speed Pill */}
+        {(speedBadge || (isFrozenPickable && activeTelemetryPt)) && (
+          <div className="pointer-events-none absolute left-2.5 top-2.5 z-20 flex flex-wrap items-center gap-1.5">
+            {speedBadge && (
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] backdrop-blur-md tabular-nums ${speedBadge.cls}`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    phase === "frozen"
+                      ? "bg-[#D4FF2A]"
+                      : "bg-current animate-pulse"
+                  }`}
+                />
+                {speedBadge.text}
+              </span>
+            )}
 
-          {isFrozenPickable && activeTelemetryPt && (
-            <span className="hidden sm:inline-flex items-center rounded-md border border-slate-700/80 bg-[#070B10]/85 px-2.5 py-1 font-mono text-[10px] tracking-wider text-slate-200 backdrop-blur-md tabular-nums">
-              {formatCourtTelemetry(activeTelemetryPt, puzzle.targetHalf)}
-            </span>
-          )}
-        </div>
+            {isFrozenPickable && activeTelemetryPt && (
+              <span className="hidden sm:inline-flex items-center rounded-md border border-slate-700/80 bg-[#070B10]/85 px-2 py-1 font-mono text-[10px] tracking-wider text-slate-200 backdrop-blur-md tabular-nums">
+                {formatCourtTelemetry(activeTelemetryPt, puzzle.targetHalf)}
+              </span>
+            )}
+          </div>
+        )}
 
-        {/* Top-Right Quick Controls (Audio + Skip/Replay) */}
+        {/* Top-Right Quick Controls */}
         <div
           className="absolute right-2.5 top-2.5 z-20 flex items-center gap-1.5"
           onClick={(e) => e.stopPropagation()}
@@ -930,7 +926,7 @@ export function BroadcastCourtStage({
               className="inline-flex items-center gap-1 rounded-md border border-slate-700/90 bg-[#070B10]/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-200 hover:border-[#D4FF2A]/60 hover:text-[#D4FF2A] backdrop-blur-md transition cursor-pointer"
             >
               <FastForward className="h-3 w-3" />
-              Skip to Freeze
+              Skip
             </button>
           )}
 
@@ -941,7 +937,7 @@ export function BroadcastCourtStage({
               className="inline-flex items-center gap-1 rounded-md border border-slate-700/90 bg-[#070B10]/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-200 hover:border-[#38BDF8]/60 hover:text-[#38BDF8] backdrop-blur-md transition cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" />
-              Replay Build-Up
+              Replay
             </button>
           )}
 
@@ -959,90 +955,80 @@ export function BroadcastCourtStage({
           </button>
         </div>
 
-        {/* Wrong-half gentle click hint */}
+        {/* Wrong-half click hint */}
         {wrongHalfHint && (
           <div className="pointer-events-none absolute inset-x-0 bottom-10 z-20 flex justify-center">
             <span className="rounded-lg border border-[#38BDF8]/60 bg-[#070B10]/92 px-3 py-1.5 font-mono text-xs text-[#38BDF8] shadow-lg">
-              Click inside the highlighted{" "}
-              {puzzle.targetHalf === "far" ? "far" : "near"} half of the court
+              Click the highlighted {puzzle.targetHalf} court
             </span>
           </div>
         )}
 
-        {/* Bottom-Center Subtle Freeze Callout */}
+        {/* Freeze prompt (disappears once user places a pin) */}
         {isFrozenPickable && !pickedCourt && (
           <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-3">
             <span className="rounded-full border border-[#D4FF2A]/45 bg-[#070B10]/88 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#D4FF2A] backdrop-blur-md shadow-lg">
-              Click directly on the{" "}
-              {puzzle.targetHalf === "far" ? "far" : "near"} court to target your shot
+              Click the court to place your shot
             </span>
           </div>
         )}
       </div>
 
-      {/* Tension Timer Strip (Freeze Phase) OR Reveal Playback Controls */}
+      {/* Slim Countdown Strip */}
       {isFrozenPickable && (
-        <div className="rounded-lg border border-slate-800/90 bg-[#0D141E] px-3 py-2 flex flex-col gap-1.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tabular-nums">
-            <span className="text-slate-400">
-              PRO WINDOW:{" "}
-              <strong className="text-slate-200">
-                {puzzle.proWindowSec.toFixed(2)}s
-              </strong>
-            </span>
+        <div className="flex flex-col gap-1 px-0.5">
+          <div className="flex items-center gap-3">
+            <div className="h-1 flex-1 overflow-hidden rounded-full bg-slate-800">
+              <div
+                className={`h-full transition-all duration-100 ${
+                  isOvertime
+                    ? "bg-[#F59E0B]"
+                    : remainingSec <= 3.5
+                      ? "bg-[#FF4D5A]"
+                      : "bg-[#D4FF2A]"
+                }`}
+                style={{ width: `${isOvertime ? 100 : timerPct}%` }}
+              />
+            </div>
             <span
-              className={
+              className={`font-mono text-[11px] font-semibold tabular-nums shrink-0 ${
                 isOvertime
-                  ? "text-[#F59E0B] font-semibold"
+                  ? "text-[#F59E0B]"
                   : remainingSec <= 3.5
-                    ? "text-[#FF4D5A] font-semibold"
-                    : "text-[#D4FF2A] font-semibold"
-              }
+                    ? "text-[#FF4D5A]"
+                    : "text-[#D4FF2A]"
+              }`}
             >
-              {isOvertime
-                ? "OVERTIME — LOCK YOUR CALL"
-                : `TIME LEFT: ${remainingSec.toFixed(1)}s`}
+              {isOvertime ? "Overtime" : `${remainingSec.toFixed(1)}s`}
             </span>
           </div>
           {activeTelemetryPt && (
-            <div className="sm:hidden font-mono text-[11px] text-[#38BDF8] tabular-nums">
-              PIN: {formatCourtTelemetry(activeTelemetryPt, puzzle.targetHalf)}
+            <div className="sm:hidden font-mono text-[10px] text-[#38BDF8] tabular-nums">
+              {formatCourtTelemetry(activeTelemetryPt, puzzle.targetHalf)}
             </div>
           )}
-          <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
-            <div
-              className={`h-full transition-all duration-100 ${
-                isOvertime
-                  ? "bg-[#F59E0B]"
-                  : remainingSec <= 3.5
-                    ? "bg-[#FF4D5A]"
-                    : "bg-[#D4FF2A]"
-              }`}
-              style={{ width: `${isOvertime ? 100 : timerPct}%` }}
-            />
-          </div>
         </div>
       )}
 
       {/* Reveal Playback Toolbar */}
       {isReveal && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800/90 bg-[#0D141E] px-3 py-2">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleReplaySlowMoShot}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-200 hover:border-[#D4FF2A]/60 hover:text-[#D4FF2A] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0D141E] px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-200 hover:border-[#D4FF2A]/60 hover:text-[#D4FF2A] transition cursor-pointer"
             >
               <Rewind className="h-3.5 w-3.5" />
-              Replay Shot (Slow-Mo)
+              Slow-Mo
             </button>
             <button
               type="button"
               onClick={handleReplayFullReveal}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-300 hover:border-slate-500 hover:text-white transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0D141E] px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-300 hover:border-slate-600 hover:text-white transition cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Full Rally
+              Full Clip
             </button>
           </div>
 
@@ -1067,22 +1053,17 @@ export function BroadcastCourtStage({
                 setShowHud((s) => !s);
               }
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-200 hover:border-[#38BDF8]/60 hover:text-[#38BDF8] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0D141E] px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-200 hover:border-[#38BDF8]/60 hover:text-[#38BDF8] transition cursor-pointer"
           >
-            {phase === "reveal_playing" ? (
+            {phase === "reveal_playing" || !showHud ? (
               <>
                 <Eye className="h-3.5 w-3.5 text-[#38BDF8]" />
-                Freeze &amp; Show HUD
-              </>
-            ) : showHud ? (
-              <>
-                <EyeOff className="h-3.5 w-3.5" />
-                Hide HUD Overlay
+                Show HUD
               </>
             ) : (
               <>
-                <Eye className="h-3.5 w-3.5" />
-                Show HUD Overlay
+                <EyeOff className="h-3.5 w-3.5" />
+                Hide HUD
               </>
             )}
           </button>

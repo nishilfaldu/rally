@@ -112,13 +112,6 @@ export function MiniCourtRadar({
 
   return (
     <div className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3 flex flex-col gap-2.5">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
-        <span className="text-slate-400">2D Court Radar</span>
-        <span className="text-[#38BDF8]">
-          {puzzle.targetHalf === "far" ? "Target: Far Half" : "Target: Near Half"}
-        </span>
-      </div>
-
       <div className="relative flex items-center justify-center">
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
@@ -419,30 +412,14 @@ export function MiniCourtRadar({
         </svg>
       </div>
 
-      {/* Compact Legend / Reveal Recovery Math */}
-      {isReveal ? (
-        <div className="rounded-lg border border-slate-800/80 bg-[#070B10]/80 px-2.5 py-2 font-mono text-[11px] flex flex-col gap-1">
-          <span className="text-[10px] uppercase tracking-wider text-slate-400">
-            {puzzle.recoveryComparison.metricLabel}
+      {/* Reveal sprint comparison */}
+      {isReveal && (
+        <div className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-[#070B10]/80 px-2.5 py-1.5 font-mono text-[11px] tabular-nums">
+          <span className="text-[#FF4D5A]">
+            Trap {puzzle.recoveryComparison.trapRecoveryMeters.toFixed(1)}m
           </span>
-          <div className="flex items-center justify-between">
-            <span className="text-[#FF4D5A]">
-              Trap: {puzzle.recoveryComparison.trapRecoveryMeters.toFixed(1)}m
-            </span>
-            <span className="text-[#D4FF2A] font-semibold">
-              Pro: {puzzle.recoveryComparison.optimalRecoveryMeters.toFixed(1)}m
-            </span>
-          </div>
-        </div>
-      ) : (
-        <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 px-0.5">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#D4FF2A]" />
-            {puzzle.strikerName}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#FF6B4A]" />
-            {puzzle.opponentName}
+          <span className="text-[#D4FF2A] font-semibold">
+            Pro {puzzle.recoveryComparison.optimalRecoveryMeters.toFixed(1)}m
           </span>
         </div>
       )}

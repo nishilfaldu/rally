@@ -8,7 +8,6 @@ import {
   Play,
   RotateCcw,
   Share2,
-  Sparkles,
 } from "lucide-react";
 import {
   buildOgImagePath,
@@ -34,7 +33,6 @@ export function EndScreen({
   const [displayScore, setDisplayScore] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  // Smooth score count-up animation
   useEffect(() => {
     let rafId = 0;
     const target = summary.overallScore;
@@ -67,7 +65,6 @@ export function EndScreen({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback textarea copy
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
@@ -92,17 +89,14 @@ export function EndScreen({
   };
 
   return (
-    <main className="min-h-screen bg-telemetry-grid px-4 sm:px-6 py-6 sm:py-10">
-      <div className="max-w-4xl mx-auto flex flex-col gap-6">
-        {/* Top Broadcast Strip */}
+    <main className="min-h-screen bg-telemetry-grid px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-center">
+      <div className="w-full max-w-4xl mx-auto flex flex-col gap-5">
+        {/* Top Bar */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#D4FF2A] shadow-[0_0_12px_#D4FF2A]" />
             <span className="font-display text-lg font-bold tracking-tight text-white">
               Court<span className="text-[#D4FF2A]">IQ</span>
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-              · Match Telemetry Report
             </span>
           </div>
 
@@ -116,15 +110,11 @@ export function EndScreen({
           </button>
         </div>
 
-        {/* Main Score Card */}
+        {/* Score Card */}
         <section className="rounded-2xl border border-slate-800/90 bg-[#0D141E]/95 p-5 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.65)] flex flex-col gap-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            {/* Left Score + Tier */}
+            {/* Score + Tier */}
             <div className="md:col-span-6 flex flex-col gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-                FINAL COURTIQ RATING
-              </span>
-
               <div className="flex items-baseline gap-2.5">
                 <span className="font-display text-7xl sm:text-8xl font-bold tracking-[-0.04em] text-[#D4FF2A] tabular-nums leading-none">
                   {displayScore}
@@ -132,39 +122,17 @@ export function EndScreen({
                 <span className="font-mono text-2xl text-slate-500">/ 100</span>
               </div>
 
-              <div className="inline-flex items-center gap-2 self-start rounded-xl border border-[#D4FF2A]/35 bg-[#D4FF2A]/10 px-3.5 py-1.5">
-                <Sparkles className="h-4 w-4 text-[#D4FF2A]" />
-                <span className="font-display text-base sm:text-lg font-bold text-white">
-                  {summary.tier.rating} {summary.tier.title}
-                </span>
-              </div>
-
-              <p className="text-sm text-slate-300 leading-relaxed max-w-md">
-                {summary.tier.tagline}
-              </p>
-
-              {/* Micro summary badges */}
-              <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px]">
-                <span className="rounded-md border border-[#22C55E]/35 bg-[#22C55E]/10 px-2.5 py-1 text-[#4ADE80]">
-                  {summary.tourReadCount}/6 Tour Reads
-                </span>
-                <span className="rounded-md border border-[#FF4D5A]/35 bg-[#FF4D5A]/10 px-2.5 py-1 text-[#FB7185]">
-                  {summary.baitCount} Trap{summary.baitCount === 1 ? "" : "s"} Triggered
-                </span>
-              </div>
+              <span className="inline-flex items-center self-start rounded-xl border border-[#D4FF2A]/35 bg-[#D4FF2A]/10 px-3.5 py-1.5 font-display text-base sm:text-lg font-bold text-white">
+                {summary.tier.rating} {summary.tier.title}
+              </span>
             </div>
 
-            {/* Right 3-Pillar Telemetry Bars */}
+            {/* 3-Pillar Bars */}
             <div className="md:col-span-6 rounded-xl border border-slate-800 bg-[#070B10]/85 p-4 sm:p-5 flex flex-col gap-4">
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-                <span>3-Pillar Tactical Profile</span>
-                <span>0 – 100</span>
-              </div>
-
               {summary.pillars.map((p) => (
                 <div key={p.pillar} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-200 font-semibold">
+                    <span className="text-slate-300 font-semibold">
                       {p.label}
                     </span>
                     <span className="text-white font-bold tabular-nums">
@@ -182,17 +150,8 @@ export function EndScreen({
             </div>
           </div>
 
-          {/* Interactive 6-Point Wordle Grid (Click any point to replay its reveal!) */}
+          {/* 6-Point Grid */}
           <div className="flex flex-col gap-2.5 pt-2 border-t border-slate-800/80">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
-                Point-by-Point Grid · Click any point to replay reveal
-              </span>
-              <span className="font-mono text-base tracking-widest" aria-label="Emoji score grid">
-                {summary.emojiGrid}
-              </span>
-            </div>
-
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
               {results.map((r, idx) => {
                 const puzzle = puzzles[idx];
@@ -202,35 +161,24 @@ export function EndScreen({
                     : r.verdict === "close"
                       ? "border-[#F59E0B]/45 bg-[#F59E0B]/12 hover:border-[#F59E0B]"
                       : "border-[#FF4D5A]/45 bg-[#FF4D5A]/12 hover:border-[#FF4D5A]";
-                const badgeText =
-                  r.verdict === "tour_read"
-                    ? "TOUR READ"
-                    : r.verdict === "close"
-                      ? "CLOSE"
-                      : r.tookBait
-                        ? "BAITED"
-                        : "MISSED";
 
                 return (
                   <button
                     key={r.puzzleId}
                     type="button"
                     onClick={() => onInspectPoint(idx)}
+                    aria-label={`Replay point ${idx + 1}: ${puzzle?.matchLabel}`}
                     className={`group rounded-xl border p-3 text-left transition flex flex-col gap-1.5 cursor-pointer ${tone}`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px]">
-                      <span className="text-slate-300 font-bold">0{idx + 1}</span>
-                      <span className="text-sm">{r.emoji}</span>
+                    <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
+                      <span className="font-bold">0{idx + 1}</span>
+                      <Play className="h-3 w-3 opacity-60 group-hover:opacity-100 group-hover:text-white transition" />
                     </div>
-                    <div className="font-mono text-xl font-bold text-white tabular-nums leading-none">
+                    <div className="font-mono text-2xl font-bold text-white tabular-nums leading-none">
                       {r.score}
                     </div>
-                    <div className="text-[11px] font-medium text-slate-200 truncate">
+                    <div className="text-[11px] font-medium text-slate-300 truncate">
                       {puzzle?.matchLabel}
-                    </div>
-                    <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-slate-400 pt-0.5">
-                      <span>{badgeText}</span>
-                      <Play className="h-2.5 w-2.5 opacity-60 group-hover:opacity-100 group-hover:text-white transition" />
                     </div>
                   </button>
                 );
@@ -238,7 +186,7 @@ export function EndScreen({
             </div>
           </div>
 
-          {/* Share & Action Row */}
+          {/* Share Row */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
             <div className="flex flex-wrap items-center gap-2.5">
               <button
@@ -247,7 +195,7 @@ export function EndScreen({
                 className="inline-flex items-center gap-2 rounded-xl bg-[#D4FF2A] px-5 py-2.5 font-display text-sm font-bold text-[#070B10] shadow-[0_0_24px_rgba(212,255,42,0.2)] hover:bg-[#e1ff66] transition cursor-pointer"
               >
                 <Share2 className="h-4 w-4" />
-                Share Score on X
+                Share on X
               </button>
 
               <button
@@ -258,12 +206,12 @@ export function EndScreen({
                 {copied ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-[#22C55E]" />
-                    Copied Result!
+                    Copied
                   </>
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5" />
-                    Copy Result
+                    Copy
                   </>
                 )}
               </button>
@@ -275,7 +223,7 @@ export function EndScreen({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-mono text-xs text-[#38BDF8] hover:text-sky-300 transition"
             >
-              Open Share Card PNG
+              Score Card
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
