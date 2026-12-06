@@ -374,5 +374,66 @@
       "whyTrapFails": "Driving deep into the empty left corner feeds right into Djokovic's lateral sprint path — he will slide and neutralize it easily.",
       "whyProWins": "Feathering a disguised drop shot 1.5 meters over the net forces Djokovic to slam on the brakes and sprint 13.4 meters forward from behind the baseline."
     }
+  },
+  {
+    "id": "point-07",
+    "index": 7,
+    "title": "Make Him Run Forward",
+    "matchLabel": "Alcaraz vs. Borges",
+    "tournament": "Barcelona Open",
+    "year": 2023,
+    "surface": "clay",
+    "pillar": "shot_selection",
+    "difficultyTag": "Clay · 4–1, 40–15",
+    "videoSrc": "/clips/point-07.mp4",
+    "posterSrc": "/posters/point-07.jpg",
+    "videoAspectRatio": 1.7777777778,
+    "clipStartSec": 0.0,
+    "slowMoStartSec": 3.7,
+    "freezeTimeSec": 5.32,
+    "clipEndSec": 7.2,
+    "targetHalf": "far",
+    "strikerName": "Alcaraz",
+    "opponentName": "Borges",
+    "situationPrompt": "Alcaraz is stretched wide on the forehand side while Borges recovers behind the baseline. The open corner is calling — what does the pro actually do?",
+    "proWindowSec": 0.36,
+    "calibration": [
+      { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.323, "v": 0.237 } },
+      { "label": "far-left-singles", "court": { "x": -4.115, "y": 11.885 }, "video": { "u": 0.367, "v": 0.237 } },
+      { "label": "far-right-singles", "court": { "x": 4.115, "y": 11.885 }, "video": { "u": 0.629, "v": 0.238 } },
+      { "label": "far-right-doubles", "court": { "x": 5.485, "y": 11.885 }, "video": { "u": 0.673, "v": 0.238 } },
+      { "label": "near-left-doubles", "court": { "x": -5.485, "y": -11.885 }, "video": { "u": 0.192, "v": 0.797 } },
+      { "label": "near-left-singles", "court": { "x": -4.115, "y": -11.885 }, "video": { "u": 0.27, "v": 0.797 } },
+      { "label": "near-right-singles", "court": { "x": 4.115, "y": -11.885 }, "video": { "u": 0.733, "v": 0.797 } },
+      { "label": "near-right-doubles", "court": { "x": 5.485, "y": -11.885 }, "video": { "u": 0.81, "v": 0.797 } },
+      { "label": "near-service-t", "court": { "x": 0.0, "y": -6.4 }, "video": { "u": 0.501, "v": 0.601 } }
+    ],
+    "strikerPos": { "x": 2.3, "y": -12.8 },
+    "opponentPos": { "x": 2.3, "y": 13.4 },
+    "opponentMomentumTo": { "x": 0.3, "y": 13.6 },
+    "optimalZone": {
+      "center": { "x": -0.3, "y": 8.0 },
+      "radiusX": 1.25,
+      "radiusY": 1.7,
+      "label": "Heavy Mid-Court Crosscourt"
+    },
+    "actualLanding": { "x": -0.27, "y": 7.99 },
+    "optimalIntent": "drive",
+    "trapZone": {
+      "center": { "x": -3.0, "y": 10.4 },
+      "radiusX": 1.1,
+      "radiusY": 1.3,
+      "label": "Deep Open Corner (Trap)"
+    },
+    "recoveryComparison": {
+      "trapRecoveryMeters": 4.5,
+      "optimalRecoveryMeters": 5.6,
+      "metricLabel": "Recovery sprint"
+    },
+    "breakdown": {
+      "headline": "Don't chase the corner — drag him forward.",
+      "whyTrapFails": "Borges is already shuffling toward the center, so a deep shot into the open corner lands where he is heading and gives him a comfortable lateral slide.",
+      "whyProWins": "A heavy crosscourt that bounces around the service line steals his time, forcing a 5.6-meter sprint forward off the baseline on slow clay."
+    }
   }
 ]

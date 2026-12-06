@@ -11,8 +11,8 @@ import {
 import { scorePoint } from "@/lib/scoring";
 
 describe("calibrated pro tennis puzzles", () => {
-  it("contains 6 puzzles covering all 3 tactical pillars and 3 surfaces", () => {
-    expect(PUZZLES).toHaveLength(6);
+  it("contains 7 puzzles covering all 3 tactical pillars and 3 surfaces", () => {
+    expect(PUZZLES).toHaveLength(7);
 
     const pillars = new Set(PUZZLES.map((p) => p.pillar));
     expect(pillars).toEqual(new Set(["geometry", "wrong_foot", "shot_selection"]));
@@ -21,7 +21,7 @@ describe("calibrated pro tennis puzzles", () => {
     expect(surfaces).toEqual(new Set(["hard", "clay", "grass"]));
   });
 
-  it("has valid homography (< 0.01m round-trip error), timestamps, and trap/optimal separation for all 6 puzzles", () => {
+  it("has valid homography (< 0.01m round-trip error), timestamps, and trap/optimal separation for all puzzles", () => {
     for (const p of PUZZLES) {
       expect(p.clipStartSec).toBeGreaterThanOrEqual(0);
       expect(p.slowMoStartSec).toBeGreaterThan(p.clipStartSec);

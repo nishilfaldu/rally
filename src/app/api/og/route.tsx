@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
   const rawGrid = (searchParams.get("grid") || "GGYGRG")
     .toUpperCase()
     .replace(/[^GYR]/g, "")
-    .slice(0, 6);
+    .slice(0, 10);
   const grid = rawGrid.padEnd(6, "Y").split("");
 
   const g = clampInt(searchParams.get("g"), 86);
