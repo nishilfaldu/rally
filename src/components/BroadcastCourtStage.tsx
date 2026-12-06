@@ -18,7 +18,6 @@ import {
   computeHomography,
   containerPxToVideoUV,
   courtToVideo,
-  formatCourtTelemetry,
   getContainedVideoRect,
   getCourtWireframeLines,
   invert3x3,
@@ -91,7 +90,6 @@ export function BroadcastCourtStage({
   phaseRef.current = phase;
 
   const [containerSize, setContainerSize] = useState({ width: 960, height: 540 });
-  const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
   const [showHud, setShowHud] = useState(true);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [wrongHalfHint, setWrongHalfHint] = useState(false);
@@ -221,7 +219,6 @@ export function BroadcastCourtStage({
       } catch {
         // Ignore if metadata not yet loaded; onLoadedMetadata handles it
       }
-      setPlaybackSpeed(rate);
       onPhaseChange(nextPhase);
       const playPromise = v.play();
       if (playPromise && typeof playPromise.catch === "function") {
@@ -249,7 +246,6 @@ export function BroadcastCourtStage({
         } catch {
           // ignore
         }
-        setPlaybackSpeed(0);
       };
       if (v.readyState >= 1) {
         applyFreeze();
@@ -290,7 +286,6 @@ export function BroadcastCourtStage({
             v.pause();
             v.currentTime = puzzle.freezeTimeSec;
             v.playbackRate = 1.0;
-            setPlaybackSpeed(0);
             onPhaseChange("frozen");
             return;
           }
@@ -306,12 +301,10 @@ export function BroadcastCourtStage({
             const rate = Number((1.0 - eased * 0.76).toFixed(2));
             if (Math.abs(v.playbackRate - rate) > 0.015) {
               v.playbackRate = rate;
-              setPlaybackSpeed(rate);
             }
           } else {
             if (Math.abs(v.playbackRate - 1.0) > 0.02) {
               v.playbackRate = 1.0;
-              setPlaybackSpeed(1.0);
             }
           }
         } else if (curPhase === "reveal_playing") {
@@ -324,7 +317,6 @@ export function BroadcastCourtStage({
               // ignore
             }
             v.playbackRate = 1.0;
-            setPlaybackSpeed(0);
             onPhaseChange("reveal_done");
             return;
           }
@@ -334,7 +326,6 @@ export function BroadcastCourtStage({
             const rate = Math.min(1.0, Number((0.65 + after * 0.35).toFixed(2)));
             if (Math.abs(v.playbackRate - rate) > 0.02) {
               v.playbackRate = rate;
-              setPlaybackSpeed(rate);
             }
           }
         }
@@ -365,7 +356,6 @@ export function BroadcastCourtStage({
       } catch {
         // ignore
       }
-      setPlaybackSpeed(0);
     }
 
     const timer = window.setTimeout(() => {
@@ -382,7 +372,6 @@ export function BroadcastCourtStage({
     v.pause();
     v.currentTime = puzzle.freezeTimeSec;
     v.playbackRate = 1.0;
-    setPlaybackSpeed(0);
     setAutoplayBlocked(false);
     onPhaseChange("frozen");
   };
@@ -484,26 +473,6 @@ export function BroadcastCourtStage({
   const timerPct = Math.max(0, Math.min(100, (remainingSec / DECISION_WINDOW_SEC) * 100));
   const isOvertime = remainingSec <= 0;
 
-  const speedBadge =
-    phase === "playing_fast"
-      ? { text: "1.0×", cls: "border-[#FCFBF8]/20 bg-[#14221B]/80 text-[#F5F2EB]" }
-      : phase === "slow_mo"
-        ? {
-            text: `${playbackSpeed.toFixed(2)}×`,
-            cls: "border-[#E2E852]/50 bg-[#14221B]/85 text-[#E2E852]",
-          }
-        : phase === "frozen"
-          ? {
-              text: "FREEZE",
-              cls: "border-[#FCFBF8]/35 bg-[#163D2B]/90 text-[#F7F5EF]",
-            }
-          : phase === "reveal_playing"
-            ? {
-                text: isSlowMoReplay ? "0.42×" : `${playbackSpeed.toFixed(2)}×`,
-                cls: "border-[#FCFBF8]/25 bg-[#14221B]/85 text-[#F5F2EB]",
-              }
-            : null;
-
   return (
     <div className="flex flex-col gap-2.5">
       {/* Main Broadcast 16:9 Film Plate */}
@@ -538,7 +507,6 @@ export function BroadcastCourtStage({
                   }
                   v.playbackRate = 1.0;
                 }
-                setPlaybackSpeed(0);
                 onPhaseChange("reveal_done");
               }
             }}
@@ -888,44 +856,18 @@ export function BroadcastCourtStage({
             </div>
           )}
 
-          {/* Top-Left Speed Pill */}
-          {(speedBadge || (isFrozenPickable && hoverCourt)) && (
-            <div className="pointer-events-none absolute left-2.5 top-2.5 z-20 flex flex-wrap items-center gap-1.5">
-              {speedBadge && (
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] backdrop-blur-sm tabular-nums ${speedBadge.cls}`}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      phase === "frozen"
-                        ? "bg-[#E2E852]"
-                        : "bg-current animate-pulse"
-                    }`}
-                  />
-                  {speedBadge.text}
-                </span>
-              )}
-
-              {isFrozenPickable && hoverCourt && (
-                <span className="hidden sm:inline-flex items-center rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 py-1 font-mono text-[10px] tracking-wider text-[#F5F2EB] backdrop-blur-sm tabular-nums">
-                  {formatCourtTelemetry(hoverCourt, puzzle.targetHalf)}
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Top-Right Video Controls */}
+          {/* Unified Frosted Video Control Pill */}
           <div
-            className="absolute right-2.5 top-2.5 z-20 flex items-center gap-1.5"
+            className="absolute right-3 top-3 z-20 flex items-center gap-0.5 rounded-full bg-black/45 p-1 backdrop-blur-md ring-1 ring-white/10 shadow-sm"
             onClick={(e) => e.stopPropagation()}
           >
             {(phase === "playing_fast" || phase === "slow_mo") && (
               <button
                 type="button"
                 onClick={handleSkipToFreeze}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2.5 py-1 text-[11px] font-medium text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
               >
-                <FastForward className="h-3 w-3" />
+                <FastForward className="h-3 w-3 stroke-[1.75]" />
                 Skip
               </button>
             )}
@@ -934,9 +876,9 @@ export function BroadcastCourtStage({
               <button
                 type="button"
                 onClick={handleReplayBuildUp}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2.5 py-1 text-[11px] font-medium text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
               >
-                <RotateCcw className="h-3 w-3" />
+                <RotateCcw className="h-3 w-3 stroke-[1.75]" />
                 Replay
               </button>
             )}
@@ -946,67 +888,76 @@ export function BroadcastCourtStage({
                 <button
                   type="button"
                   onClick={handleReplaySlowMoShot}
-                  className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 sm:px-2.5 py-1 text-[11px] font-medium text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
                 >
-                  <Rewind className="h-3 w-3" />
+                  <Rewind className="h-3 w-3 stroke-[1.75]" />
                   Slow-Mo
                 </button>
                 <button
                   type="button"
                   onClick={handleReplayFullReveal}
-                  className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 sm:px-2.5 py-1 text-[11px] font-medium text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
                 >
-                  <RotateCcw className="h-3 w-3" />
-                  Full Clip
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (phase === "reveal_playing") {
-                      const v = videoRef.current;
-                      if (v) {
-                        v.pause();
-                        try {
-                          v.currentTime = puzzle.freezeTimeSec;
-                        } catch {
-                          // ignore
-                        }
-                        v.playbackRate = 1.0;
-                      }
-                      setPlaybackSpeed(0);
-                      setShowHud(true);
-                      onPhaseChange("reveal_done");
-                    } else {
-                      setShowHud((s) => !s);
-                    }
-                  }}
-                  className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 sm:px-2.5 py-1 text-[11px] font-medium text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
-                >
-                  {phase === "reveal_playing" || !showHud ? (
-                    <>
-                      <Eye className="h-3 w-3 text-[#E2E852]" />
-                      Show HUD
-                    </>
-                  ) : (
-                    <>
-                      <EyeOff className="h-3 w-3" />
-                      Hide HUD
-                    </>
-                  )}
+                  <RotateCcw className="h-3 w-3 stroke-[1.75]" />
+                  Replay
                 </button>
               </>
+            )}
+
+            <span className="mx-0.5 h-3.5 w-px bg-white/15" aria-hidden="true" />
+
+            {isReveal && (
+              <button
+                type="button"
+                aria-label={
+                  phase === "reveal_playing" || !showHud
+                    ? "Show court overlay"
+                    : "Hide court overlay"
+                }
+                title={
+                  phase === "reveal_playing" || !showHud
+                    ? "Show court overlay"
+                    : "Hide court overlay"
+                }
+                onClick={() => {
+                  if (phase === "reveal_playing") {
+                    const v = videoRef.current;
+                    if (v) {
+                      v.pause();
+                      try {
+                        v.currentTime = puzzle.freezeTimeSec;
+                      } catch {
+                        // ignore
+                      }
+                      v.playbackRate = 1.0;
+                    }
+                    setShowHud(true);
+                    onPhaseChange("reveal_done");
+                  } else {
+                    setShowHud((s) => !s);
+                  }
+                }}
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-white/85 hover:bg-white/15 hover:text-white transition cursor-pointer"
+              >
+                {phase === "reveal_playing" || !showHud ? (
+                  <EyeOff className="h-3.5 w-3.5 stroke-[1.75] text-white/60" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5 stroke-[1.75] text-[#E2E852]" />
+                )}
+              </button>
             )}
 
             <button
               type="button"
               onClick={onToggleMute}
               aria-label={isMuted ? "Unmute broadcast audio" : "Mute broadcast audio"}
-              className="inline-flex items-center justify-center rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 p-1.5 text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+              title={isMuted ? "Unmute" : "Mute"}
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-white/85 hover:bg-white/15 hover:text-white transition cursor-pointer"
             >
               {isMuted ? (
-                <VolumeX className="h-3.5 w-3.5 opacity-70" />
+                <VolumeX className="h-3.5 w-3.5 stroke-[1.75] text-white/60" />
               ) : (
-                <Volume2 className="h-3.5 w-3.5 text-[#E2E852]" />
+                <Volume2 className="h-3.5 w-3.5 stroke-[1.75] text-[#E2E852]" />
               )}
             </button>
           </div>
