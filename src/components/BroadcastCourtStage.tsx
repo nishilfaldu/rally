@@ -858,14 +858,14 @@ export function BroadcastCourtStage({
 
           {/* Unified Frosted Video Control Pill */}
           <div
-            className="absolute right-3 top-3 z-20 flex items-center gap-0.5 rounded-full bg-black/45 p-1 backdrop-blur-md ring-1 ring-white/10 shadow-sm"
+            className="absolute right-2 top-2 sm:right-3 sm:top-3 z-20 flex items-center gap-0.5 rounded-full bg-black/45 p-0.5 sm:p-1 backdrop-blur-md ring-1 ring-white/10 shadow-sm"
             onClick={(e) => e.stopPropagation()}
           >
             {(phase === "playing_fast" || phase === "slow_mo") && (
               <button
                 type="button"
                 onClick={handleSkipToFreeze}
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
               >
                 <FastForward className="h-3 w-3 stroke-[1.75]" />
                 Skip
@@ -876,7 +876,7 @@ export function BroadcastCourtStage({
               <button
                 type="button"
                 onClick={handleReplayBuildUp}
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3 stroke-[1.75]" />
                 Replay
@@ -888,7 +888,7 @@ export function BroadcastCourtStage({
                 <button
                   type="button"
                   onClick={handleReplaySlowMoShot}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
                 >
                   <Rewind className="h-3 w-3 stroke-[1.75]" />
                   Slow-Mo
@@ -896,7 +896,7 @@ export function BroadcastCourtStage({
                 <button
                   type="button"
                   onClick={handleReplayFullReveal}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-white/90 hover:bg-white/15 hover:text-white transition cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3 stroke-[1.75]" />
                   Replay

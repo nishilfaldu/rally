@@ -11,10 +11,11 @@ import { MiniCourtRadar } from "./MiniCourtRadar";
 import { TennisBallIcon } from "./TennisBallIcon";
 import type { CourtPoint, PointResult } from "@/types/puzzle";
 
-type ScreenMode = "landing" | "playing" | "summary" | "review";
+type ScreenMode = "landing" | "playing" | "review";
 
 export function CourtIQApp() {
   const [screen, setScreen] = useState<ScreenMode>("landing");
+  const [showSummaryDialog, setShowSummaryDialog] = useState(false);
   const [pointIndex, setPointIndex] = useState(0);
   const [phase, setPhase] = useState<StagePhase>("playing_fast");
   const [isMuted, setIsMuted] = useState(true);
@@ -31,12 +32,7 @@ export function CourtIQApp() {
     [results, puzzle.id]
   );
 
-  const runningScore = useMemo(() => {
-    if (results.length === 0) return 0;
-    return Math.round(
-      results.reduce((sum, r) => sum + r.score, 0) / results.length
-    );
-  }, [results]);
+  const matchComplete = results.length === PUZZLES.length;
 
   useEffect(() => {
     if (phase === "playing_fast" || phase === "slow_mo") {
@@ -57,6 +53,7 @@ export function CourtIQApp() {
   }, [screen, pointIndex]);
 
   const startFreshMatch = useCallback(() => {
+    setShowSummaryDialog(false);
     setResults([]);
     setPointIndex(0);
     setPickedCourt(null);
@@ -83,26 +80,23 @@ export function CourtIQApp() {
   }, [phase, pickedCourt, puzzle, readElapsedSec]);
 
   const handleNextPoint = useCallback(() => {
-    if (screen === "review") {
-      setScreen("summary");
+    if (screen === "review" || pointIndex + 1 >= PUZZLES.length) {
+      setShowSummaryDialog(true);
       return;
     }
-    if (pointIndex + 1 < PUZZLES.length) {
-      setPointIndex((idx) => idx + 1);
-      setPickedCourt(null);
-      setHoverCourt(null);
-      setReadElapsedSec(0);
-      setPhase("playing_fast");
-      setReplayTrigger((n) => n + 1);
-    } else {
-      setScreen("summary");
-    }
+    setPointIndex((idx) => idx + 1);
+    setPickedCourt(null);
+    setHoverCourt(null);
+    setReadElapsedSec(0);
+    setPhase("playing_fast");
+    setReplayTrigger((n) => n + 1);
   }, [pointIndex, screen]);
 
   const handleInspectPoint = useCallback(
     (idx: number) => {
       const targetPuzzle = PUZZLES[idx];
       const saved = results.find((r) => r.puzzleId === targetPuzzle.id);
+      setShowSummaryDialog(false);
       setPointIndex(idx);
       setPickedCourt(saved?.decision.pickedCourt ?? null);
       setHoverCourt(null);
@@ -113,7 +107,7 @@ export function CourtIQApp() {
   );
 
   useEffect(() => {
-    if (screen !== "playing" && screen !== "review") return;
+    if ((screen !== "playing" && screen !== "review") || showSummaryDialog) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Enter") return;
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -128,21 +122,10 @@ export function CourtIQApp() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen, phase, pickedCourt, handleLockIn, handleNextPoint]);
+  }, [screen, showSummaryDialog, phase, pickedCourt, handleLockIn, handleNextPoint]);
 
   if (screen === "landing") {
     return <LandingHero onStart={startFreshMatch} />;
-  }
-
-  if (screen === "summary") {
-    return (
-      <EndScreen
-        puzzles={PUZZLES}
-        results={results}
-        onReplayMatch={startFreshMatch}
-        onInspectPoint={handleInspectPoint}
-      />
-    );
   }
 
   const isReveal =
@@ -159,9 +142,14 @@ export function CourtIQApp() {
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
-              onClick={() =>
-                setScreen(screen === "review" ? "summary" : "landing")
-              }
+              onClick={() => {
+                if (screen === "review") {
+                  setShowSummaryDialog(true);
+                } else {
+                  setShowSummaryDialog(false);
+                  setScreen("landing");
+                }
+              }}
               className="inline-flex items-center gap-2 text-lg font-semibold tracking-[-0.03em] text-[#14221B] hover:text-[#163D2B] transition cursor-pointer shrink-0"
             >
               {screen === "review" ? (
@@ -192,9 +180,9 @@ export function CourtIQApp() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             {/* Segmented set-score pips */}
-            <div className="hidden sm:flex items-center gap-1" aria-label="Match progress">
+            <div className="flex items-center gap-1" aria-label="Match progress">
               {PUZZLES.map((p, i) => {
                 const done = results.find((r) => r.puzzleId === p.id);
                 const active = i === pointIndex;
@@ -217,13 +205,6 @@ export function CourtIQApp() {
                 );
               })}
             </div>
-
-            <div className="rounded border border-[#D8D2C3] bg-[#FCFBF8] px-2.5 py-1 font-mono text-xs tabular-nums">
-              <span className="text-[#58645D] mr-1.5">SCORE</span>
-              <span className="font-semibold text-[#14221B]">
-                {results.length > 0 ? runningScore : "—"}
-              </span>
-            </div>
           </div>
         </div>
       </header>
@@ -232,7 +213,7 @@ export function CourtIQApp() {
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex-1 flex flex-col gap-3">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Left: Broadcast Video Plate + Controls */}
-          <div className="lg:col-span-8 flex flex-col gap-3">
+          <div className="lg:col-span-9 flex flex-col gap-3">
             <BroadcastCourtStage
               puzzle={puzzle}
               phase={phase}
@@ -274,11 +255,9 @@ export function CourtIQApp() {
                     onClick={handleNextPoint}
                     className="inline-flex items-center gap-1.5 rounded-md bg-[#163D2B] px-4 py-2 min-h-[44px] sm:min-h-[40px] text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] active:scale-[0.99] transition cursor-pointer shrink-0"
                   >
-                    {screen === "review"
-                      ? "Back to Score"
-                      : pointIndex + 1 < PUZZLES.length
-                        ? "Next"
-                        : "Finish"}
+                    {screen === "review" || matchComplete
+                      ? "View Score"
+                      : "Next"}
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
@@ -297,7 +276,7 @@ export function CourtIQApp() {
           </div>
 
           {/* Right Sidebar: Coach's Charting Court Diagram */}
-          <aside className="lg:col-span-4 flex flex-col gap-3">
+          <aside className="lg:col-span-3 flex flex-col gap-3">
             <MiniCourtRadar
               puzzle={puzzle}
               hoverCourt={hoverCourt}
@@ -310,6 +289,16 @@ export function CourtIQApp() {
           </aside>
         </div>
       </div>
+
+      {showSummaryDialog && (
+        <EndScreen
+          puzzles={PUZZLES}
+          results={results}
+          onReplayMatch={startFreshMatch}
+          onInspectPoint={handleInspectPoint}
+          onClose={() => setShowSummaryDialog(false)}
+        />
+      )}
     </main>
   );
 }

@@ -86,10 +86,6 @@ export function LandingHero({ onStart }: LandingHeroProps) {
               <span className="text-[#163D2B] whitespace-nowrap">hit it?</span>
             </h1>
 
-            <p className="text-[15px] sm:text-base text-[#49554E] leading-relaxed max-w-md">
-              Six real rallies, paused the moment the ball is struck. Pick your shot.
-            </p>
-
             <div className="pt-1">
               <button
                 type="button"

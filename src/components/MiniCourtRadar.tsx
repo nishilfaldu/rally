@@ -109,12 +109,12 @@ export function MiniCourtRadar({
   };
 
   return (
-    <div className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] p-3 flex flex-col gap-2.5">
+    <div className="w-full max-w-[320px] lg:max-w-none mx-auto rounded-md border border-[#C9C2B2] bg-[#FCFBF8] p-1.5 shadow-[0_10px_30px_rgba(20,34,27,0.06)] flex flex-col gap-2">
       <div className="relative flex items-center justify-center">
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
           onClick={handleSvgClick}
-          className={`w-full max-w-[244px] h-auto rounded-[3px] border border-[#C9C2B2] select-none ${
+          className={`w-full h-auto rounded-[3px] select-none ${
             canPick ? "cursor-crosshair" : "cursor-default"
           }`}
           role="img"
@@ -234,7 +234,7 @@ export function MiniCourtRadar({
                 y={pt.y + 3.5}
                 fill="rgba(252,251,248,0.78)"
                 fontSize="10.5"
-                fontFamily="monospace"
+                fontFamily="var(--font-ibm-plex-mono), monospace"
                 fontWeight="500"
               >
                 {tk.txt}
@@ -413,9 +413,10 @@ export function MiniCourtRadar({
               )}
               textAnchor="middle"
               fill="#F5F2EB"
-              fontSize="8"
-              fontFamily="monospace"
+              fontSize="8.5"
+              fontFamily="var(--font-plus-jakarta), sans-serif"
               fontWeight="600"
+              letterSpacing="0.06em"
             >
               {puzzle.strikerName.toUpperCase()}
             </text>
@@ -442,9 +443,10 @@ export function MiniCourtRadar({
               )}
               textAnchor="middle"
               fill="#FADCD6"
-              fontSize="8"
-              fontFamily="monospace"
+              fontSize="8.5"
+              fontFamily="var(--font-plus-jakarta), sans-serif"
               fontWeight="600"
+              letterSpacing="0.06em"
             >
               {puzzle.opponentName.toUpperCase()}
             </text>
@@ -454,7 +456,7 @@ export function MiniCourtRadar({
 
       {/* Reveal sprint comparison */}
       {isReveal && (
-        <div className="flex items-center justify-between border-t border-[#E5E0D3] pt-2 px-1 font-mono text-[11px] tabular-nums">
+        <div className="flex items-center justify-between px-2 pb-1 font-mono text-[11px] tabular-nums">
           <span className="text-[#B8442F]">
             Trap {puzzle.recoveryComparison.trapRecoveryMeters.toFixed(1)}m
           </span>
