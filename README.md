@@ -1,6 +1,6 @@
 # rally
 
-Play six real pro tennis rallies, paused right before the shot. Click where you'd hit it, lock in, and see what the pro actually did.
+Play seven real pro tennis rallies, paused right before the shot. Click where you'd hit it, lock in, and see what the pro actually did.
 
 **Live:** https://rallyplay.vercel.app
 
@@ -16,7 +16,7 @@ Scoring (`0–100`) is pure court placement in meters (`src/lib/scoring.ts`):
 - Outside the ellipse: Gaussian drop-off (`90 * exp(-d² / 6.8)`) based on meters off target
 - Inside the trap zone: capped at `26`
 
-The final score is the average across all six points, grouped into Court Geometry, Wrong-Footing, and Touch & Depth.
+The final score is the average across all seven points, grouped into Court Geometry, Wrong-Footing, and Touch & Depth.
 
 ## Under the hood
 
@@ -27,7 +27,7 @@ Every clip is calibrated to ITF court dimensions (`23.77m` long, `8.23m` singles
 - `H` projects court lines, target/trap ellipses, and trajectories onto the broadcast video via `src/lib/court-projection.ts`, tracking the rendered `object-contain` video rect with `ResizeObserver`.
 - `H⁻¹` maps screen clicks back into court-plane meters for live hover reticles, boundary clamping, and scoring.
 
-Reprojection error across the six clips is `0.82px–3.01px` RMS, checked visually with `scripts/verify-calibration.py` and tested for `< 0.01m` round-trip error in `src/data/puzzles.test.ts`.
+Reprojection error across the seven clips is `0.61px–3.01px` RMS, checked visually with `scripts/verify-calibration.py` and tested for `< 0.01m` round-trip error in `src/data/puzzles.test.ts`.
 
 ### Playback timing and camera pans
 
@@ -56,7 +56,7 @@ pnpm typecheck  # tsc --noEmit
 pnpm build      # production build
 ```
 
-To regenerate the homography debug overlays (`scripts/debug-overlays/point-01.png` .. `point-06.png`):
+To regenerate the homography debug overlays (`scripts/debug-overlays/point-01.png` .. `point-07.png`):
 
 ```bash
 uv run --with pillow --with numpy python3 scripts/verify-calibration.py
