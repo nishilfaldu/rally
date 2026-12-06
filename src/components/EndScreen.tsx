@@ -4,13 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Check,
   Copy,
-  ExternalLink,
   Play,
   RotateCcw,
   Share2,
 } from "lucide-react";
 import {
-  buildOgImagePath,
   buildShareText,
   summarizeMatch,
 } from "@/lib/scoring";
@@ -52,10 +50,8 @@ export function EndScreen({
     return () => cancelAnimationFrame(rafId);
   }, [summary.overallScore]);
 
-  const ogPath = useMemo(() => buildOgImagePath(summary), [summary]);
-
   const getSiteUrl = () => {
-    if (typeof window === "undefined") return "https://courtiq.app";
+    if (typeof window === "undefined") return "https://rally.tennis";
     return window.location.origin;
   };
 
@@ -194,45 +190,33 @@ export function EndScreen({
           </div>
 
           {/* Share Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E5E0D3]">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleShareX}
-                className="inline-flex items-center gap-2 rounded-md bg-[#163D2B] px-5 py-2.5 text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] transition cursor-pointer"
-              >
-                <Share2 className="h-4 w-4" />
-                Share on X
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyResult}
-                className="inline-flex items-center gap-2 rounded-md border border-[#C9C2B2] bg-[#F5F2EB] px-4 py-2.5 font-mono text-xs font-medium text-[#14221B] hover:border-[#14221B] transition cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#163D2B]" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    Copy
-                  </>
-                )}
-              </button>
-            </div>
-
-            <a
-              href={ogPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#265682] hover:underline transition"
+          <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[#E5E0D3]">
+            <button
+              type="button"
+              onClick={handleShareX}
+              className="inline-flex items-center gap-2 rounded-md bg-[#163D2B] px-5 py-2.5 text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] transition cursor-pointer"
             >
-              Score Card
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+              <Share2 className="h-4 w-4" />
+              Share on X
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyResult}
+              className="inline-flex items-center gap-2 rounded-md border border-[#C9C2B2] bg-[#F5F2EB] px-4 py-2.5 font-mono text-xs font-medium text-[#14221B] hover:border-[#14221B] transition cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#163D2B]" />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  Copy
+                </>
+              )}
+            </button>
           </div>
         </section>
       </div>
