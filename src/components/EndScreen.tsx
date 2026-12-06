@@ -2,13 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowUpRight,
   Check,
   Copy,
   ExternalLink,
-  Github,
-  Globe,
-  Linkedin,
   Play,
   RotateCcw,
   Share2,
@@ -306,58 +302,6 @@ export function EndScreen({
             <p className="text-xs text-slate-300 leading-relaxed">
               Your score, rating tier, 6-point emoji grid, and 3-pillar tactical breakdown rendered dynamically for social sharing.
             </p>
-          </div>
-        </section>
-
-        {/* Tasteful Creator Banner — Nishil Faldu */}
-        <section className="rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#0D141E] via-[#0B111A] to-[#090E15] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex flex-col gap-1.5">
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Built by{" "}
-              <strong className="font-display font-bold text-white">
-                Nishil Faldu
-              </strong>{" "}
-              — Founding &amp; Full-Stack Engineer.{" "}
-              <span className="text-slate-400">
-                When I watch tennis, the game slows down into this.
-              </span>
-            </p>
-            <p className="font-mono text-xs text-[#D4FF2A]/90">
-              Hiring founding or full-stack engineers? Let&apos;s talk.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <a
-              href="https://nishilfaldu.site"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#070B10] px-3 py-2 font-mono text-xs text-slate-200 hover:border-[#D4FF2A]/60 hover:text-[#D4FF2A] transition"
-            >
-              <Globe className="h-3.5 w-3.5" />
-              Website
-              <ArrowUpRight className="h-3 w-3 opacity-60" />
-            </a>
-            <a
-              href="https://github.com/nishilfaldu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#070B10] px-3 py-2 font-mono text-xs text-slate-200 hover:border-[#D4FF2A]/60 hover:text-[#D4FF2A] transition"
-            >
-              <Github className="h-3.5 w-3.5" />
-              GitHub
-              <ArrowUpRight className="h-3 w-3 opacity-60" />
-            </a>
-            <a
-              href="https://linkedin.com/in/nishilfaldu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#070B10] px-3 py-2 font-mono text-xs text-slate-200 hover:border-[#D4FF2A]/60 hover:text-[#D4FF2A] transition"
-            >
-              <Linkedin className="h-3.5 w-3.5" />
-              LinkedIn
-              <ArrowUpRight className="h-3 w-3 opacity-60" />
-            </a>
           </div>
         </section>
       </div>

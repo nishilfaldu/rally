@@ -326,9 +326,10 @@ export async function GET(req: NextRequest) {
               fontSize: "18px",
               fontWeight: 700,
               color: "#E2E8F0",
+              letterSpacing: "0.08em",
             }}
           >
-            Built by Nishil Faldu
+            HARD · CLAY · GRASS
           </span>
         </div>
       </div>
