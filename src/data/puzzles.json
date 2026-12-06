@@ -1,0 +1,378 @@
+[
+  {
+    "id": "point-01",
+    "index": 1,
+    "title": "The 26-Shot Angle Breaker",
+    "matchLabel": "Federer vs. Nadal",
+    "tournament": "Australian Open Final",
+    "year": 2017,
+    "surface": "hard",
+    "pillar": "geometry",
+    "difficultyTag": "5th Set · 4–3, 40–40",
+    "videoSrc": "/clips/point-01.mp4",
+    "posterSrc": "/posters/point-01.jpg",
+    "videoAspectRatio": 1.7777777778,
+    "clipStartSec": 0.0,
+    "slowMoStartSec": 4.2,
+    "freezeTimeSec": 5.8,
+    "clipEndSec": 7.75,
+    "targetHalf": "far",
+    "strikerName": "Federer",
+    "opponentName": "Nadal",
+    "situationPrompt": "Deuce in the 5th set after 25 brutal shots. Nadal shades right-of-center protecting the line — where do you send Federer's forehand?",
+    "proWindowSec": 0.38,
+    "calibration": [
+      { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.271, "v": 0.268 } },
+      { "label": "far-left-singles", "court": { "x": -4.115, "y": 11.885 }, "video": { "u": 0.319, "v": 0.268 } },
+      { "label": "far-right-singles", "court": { "x": 4.115, "y": 11.885 }, "video": { "u": 0.609, "v": 0.268 } },
+      { "label": "far-right-doubles", "court": { "x": 5.485, "y": 11.885 }, "video": { "u": 0.658, "v": 0.268 } },
+      { "label": "near-left-doubles", "court": { "x": -5.485, "y": -11.885 }, "video": { "u": 0.111, "v": 0.761 } },
+      { "label": "near-left-singles", "court": { "x": -4.115, "y": -11.885 }, "video": { "u": 0.201, "v": 0.761 } },
+      { "label": "near-right-singles", "court": { "x": 4.115, "y": -11.885 }, "video": { "u": 0.727, "v": 0.760 } },
+      { "label": "near-right-doubles", "court": { "x": 5.485, "y": -11.885 }, "video": { "u": 0.816, "v": 0.760 } },
+      { "label": "near-service-t", "court": { "x": 0.0, "y": -6.4 }, "video": { "u": 0.465, "v": 0.587 } }
+    ],
+    "strikerPos": { "x": 3.8, "y": -11.4 },
+    "opponentPos": { "x": -0.4, "y": 13.4 },
+    "opponentMomentumTo": { "x": 1.4, "y": 13.0 },
+    "optimalZone": {
+      "center": { "x": -3.25, "y": 8.9 },
+      "radiusX": 1.15,
+      "radiusY": 1.75,
+      "label": "Sharp Crosscourt Ad Angle"
+    },
+    "actualLanding": { "x": -3.35, "y": 8.8 },
+    "optimalIntent": "drive",
+    "trapZone": {
+      "center": { "x": 2.95, "y": 9.8 },
+      "radiusX": 1.35,
+      "radiusY": 1.85,
+      "label": "Down-the-Line Trap"
+    },
+    "bisectorGeometry": {
+      "leftThreat": { "x": -4.115, "y": 9.0 },
+      "rightThreat": { "x": 4.115, "y": 10.5 },
+      "bisectorPoint": { "x": 0.6, "y": 11.885 }
+    },
+    "recoveryComparison": {
+      "trapRecoveryMeters": 2.1,
+      "optimalRecoveryMeters": 4.8,
+      "metricLabel": "Nadal sprint distance"
+    },
+    "breakdown": {
+      "headline": "Attack the wider crosscourt geometry over the lower center tape.",
+      "whyTrapFails": "Going down the line crosses the highest part of the net directly into Nadal's recovering lefty forehand lane.",
+      "whyProWins": "Whipping sharp crosscourt clears the lower center strap and opens a 4.8-meter sprint off the far ad sideline that even Nadal cannot reach."
+    }
+  },
+  {
+    "id": "point-02",
+    "index": 2,
+    "title": "Punishing the Deep Clay Returner",
+    "matchLabel": "Alcaraz vs. Khachanov",
+    "tournament": "ATP 500 Hamburg",
+    "year": 2022,
+    "surface": "clay",
+    "pillar": "shot_selection",
+    "difficultyTag": "Clay · 2–0, 40–40",
+    "videoSrc": "/clips/point-02.mp4",
+    "posterSrc": "/posters/point-02.jpg",
+    "videoAspectRatio": 1.7777777778,
+    "clipStartSec": 0.0,
+    "slowMoStartSec": 4.9,
+    "freezeTimeSec": 6.55,
+    "clipEndSec": 8.75,
+    "targetHalf": "far",
+    "strikerName": "Alcaraz",
+    "opponentName": "Khachanov",
+    "situationPrompt": "Heavy topspin has pushed Khachanov 3 meters behind the baseline. Alcaraz steps inside the court — what wins the point outright?",
+    "proWindowSec": 0.42,
+    "calibration": [
+      { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.316, "v": 0.260 } },
+      { "label": "far-left-singles", "court": { "x": -4.115, "y": 11.885 }, "video": { "u": 0.362, "v": 0.260 } },
+      { "label": "far-right-singles", "court": { "x": 4.115, "y": 11.885 }, "video": { "u": 0.638, "v": 0.260 } },
+      { "label": "far-right-doubles", "court": { "x": 5.485, "y": 11.885 }, "video": { "u": 0.684, "v": 0.260 } },
+      { "label": "near-left-doubles", "court": { "x": -5.485, "y": -11.885 }, "video": { "u": 0.186, "v": 0.785 } },
+      { "label": "near-left-singles", "court": { "x": -4.115, "y": -11.885 }, "video": { "u": 0.269, "v": 0.785 } },
+      { "label": "near-right-singles", "court": { "x": 4.115, "y": -11.885 }, "video": { "u": 0.750, "v": 0.784 } },
+      { "label": "near-right-doubles", "court": { "x": 5.485, "y": -11.885 }, "video": { "u": 0.832, "v": 0.784 } },
+      { "label": "near-service-t", "court": { "x": 0.0, "y": -6.4 }, "video": { "u": 0.506, "v": 0.602 } }
+    ],
+    "strikerPos": { "x": -1.25, "y": -12.3 },
+    "opponentPos": { "x": -0.35, "y": 16.0 },
+    "opponentMomentumTo": { "x": 0.85, "y": 15.8 },
+    "optimalZone": {
+      "center": { "x": -2.15, "y": 2.9 },
+      "radiusX": 1.35,
+      "radiusY": 1.55,
+      "label": "Disguised Short Drop Zone"
+    },
+    "actualLanding": { "x": -2.25, "y": 2.75 },
+    "optimalIntent": "drop_short",
+    "trapZone": {
+      "center": { "x": 2.95, "y": 9.8 },
+      "radiusX": 1.35,
+      "radiusY": 1.85,
+      "label": "Deep Open Deuce Corner (Trap)"
+    },
+    "recoveryComparison": {
+      "trapRecoveryMeters": 5.4,
+      "optimalRecoveryMeters": 12.1,
+      "metricLabel": "Vertical + lateral sprint"
+    },
+    "breakdown": {
+      "headline": "Use the depth he gave you — attack vertically, not laterally.",
+      "whyTrapFails": "Blasting deep to the open right corner plays right into Khachanov's deep defensive runway, giving him plenty of time to track it down.",
+      "whyProWins": "Disguising a backspin drop shot 2.8m past the net creates an impossible 12.1-meter uphill sprint on red clay."
+    }
+  },
+  {
+    "id": "point-03",
+    "index": 3,
+    "title": "Read the Split-Step Lean",
+    "matchLabel": "Gauff vs. Hercog",
+    "tournament": "Wimbledon Centre Court",
+    "year": 2019,
+    "surface": "grass",
+    "pillar": "wrong_foot",
+    "difficultyTag": "Grass · Set 2 Tiebreak",
+    "videoSrc": "/clips/point-03.mp4",
+    "posterSrc": "/posters/point-03.jpg",
+    "videoAspectRatio": 1.7777777778,
+    "clipStartSec": 0.0,
+    "slowMoStartSec": 5.5,
+    "freezeTimeSec": 7.25,
+    "clipEndSec": 8.68,
+    "targetHalf": "far",
+    "strikerName": "Gauff",
+    "opponentName": "Hercog",
+    "situationPrompt": "Gauff has a mid-court overhead putaway. The entire far-left court looks wide open — read Hercog's weight before you pull the trigger.",
+    "proWindowSec": 0.35,
+    "calibration": [
+      { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.289, "v": 0.347 } },
+      { "label": "far-left-singles", "court": { "x": -4.115, "y": 11.885 }, "video": { "u": 0.344, "v": 0.347 } },
+      { "label": "far-right-singles", "court": { "x": 4.115, "y": 11.885 }, "video": { "u": 0.684, "v": 0.347 } },
+      { "label": "far-right-doubles", "court": { "x": 5.485, "y": 11.885 }, "video": { "u": 0.742, "v": 0.347 } },
+      { "label": "near-left-doubles", "court": { "x": -5.485, "y": -11.885 }, "video": { "u": 0.106, "v": 0.873 } },
+      { "label": "near-left-singles", "court": { "x": -4.115, "y": -11.885 }, "video": { "u": 0.214, "v": 0.873 } },
+      { "label": "near-right-singles", "court": { "x": 4.115, "y": -11.885 }, "video": { "u": 0.822, "v": 0.875 } },
+      { "label": "near-right-doubles", "court": { "x": 5.485, "y": -11.885 }, "video": { "u": 0.931, "v": 0.875 } },
+      { "label": "near-service-t", "court": { "x": 0.0, "y": -6.4 }, "video": { "u": 0.517, "v": 0.683 } }
+    ],
+    "strikerPos": { "x": 1.65, "y": -4.8 },
+    "opponentPos": { "x": 1.35, "y": 15.0 },
+    "opponentMomentumTo": { "x": -1.9, "y": 14.8 },
+    "optimalZone": {
+      "center": { "x": 3.15, "y": 8.9 },
+      "radiusX": 1.15,
+      "radiusY": 1.75,
+      "label": "Behind Momentum (Deuce Line)"
+    },
+    "actualLanding": { "x": 3.25, "y": 9.1 },
+    "optimalIntent": "drive",
+    "trapZone": {
+      "center": { "x": -3.15, "y": 8.6 },
+      "radiusX": 1.35,
+      "radiusY": 1.85,
+      "label": "Open Ad Court (Trap)"
+    },
+    "recoveryComparison": {
+      "trapRecoveryMeters": 2.4,
+      "optimalRecoveryMeters": 5.3,
+      "metricLabel": "Reverse-direction sprint"
+    },
+    "breakdown": {
+      "headline": "Hammer directly behind the early guess.",
+      "whyTrapFails": "Hercog has already committed her weight and sprint to the wide-open ad court — smashing crosscourt hits right onto her strings.",
+      "whyProWins": "Driving down the deuce line catches her moving the opposite direction on slippery grass, freezing her completely."
+    }
+  },
+  {
+    "id": "point-04",
+    "index": 4,
+    "title": "Championship Point Passing Geometry",
+    "matchLabel": "Alcaraz vs. Djokovic",
+    "tournament": "Cincinnati Open Final",
+    "year": 2023,
+    "surface": "hard",
+    "pillar": "geometry",
+    "difficultyTag": "Match Point · 3–5, AD",
+    "videoSrc": "/clips/point-04.mp4",
+    "posterSrc": "/posters/point-04.jpg",
+    "videoAspectRatio": 1.7777777778,
+    "clipStartSec": 0.0,
+    "slowMoStartSec": 4.2,
+    "freezeTimeSec": 5.85,
+    "clipEndSec": 7.5,
+    "targetHalf": "far",
+    "strikerName": "Alcaraz",
+    "opponentName": "Djokovic",
+    "situationPrompt": "Championship point down, sliding wide off the ad baseline. Djokovic guards the net right-of-center — thread the pass.",
+    "proWindowSec": 0.34,
+    "calibration": [
+      { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.285, "v": 0.281 } },
+      { "label": "far-left-singles", "court": { "x": -4.115, "y": 11.885 }, "video": { "u": 0.341, "v": 0.281 } },
+      { "label": "far-right-singles", "court": { "x": 4.115, "y": 11.885 }, "video": { "u": 0.673, "v": 0.282 } },
+      { "label": "far-right-doubles", "court": { "x": 5.485, "y": 11.885 }, "video": { "u": 0.730, "v": 0.282 } },
+      { "label": "near-left-doubles", "court": { "x": -5.485, "y": -11.885 }, "video": { "u": 0.150, "v": 0.806 } },
+      { "label": "near-left-singles", "court": { "x": -4.115, "y": -11.885 }, "video": { "u": 0.240, "v": 0.806 } },
+      { "label": "near-right-singles", "court": { "x": 4.115, "y": -11.885 }, "video": { "u": 0.770, "v": 0.807 } },
+      { "label": "near-right-doubles", "court": { "x": 5.485, "y": -11.885 }, "video": { "u": 0.861, "v": 0.807 } },
+      { "label": "near-service-t", "court": { "x": 0.0, "y": -6.4 }, "video": { "u": 0.506, "v": 0.635 } }
+    ],
+    "strikerPos": { "x": -3.55, "y": -10.8 },
+    "opponentPos": { "x": 1.3, "y": 4.2 },
+    "opponentMomentumTo": { "x": 2.1, "y": 2.8 },
+    "optimalZone": {
+      "center": { "x": -3.45, "y": 9.9 },
+      "radiusX": 1.05,
+      "radiusY": 1.8,
+      "label": "Down-the-Line Passing Lane"
+    },
+    "actualLanding": { "x": -3.55, "y": 10.1 },
+    "optimalIntent": "drive",
+    "trapZone": {
+      "center": { "x": 2.85, "y": 7.4 },
+      "radiusX": 1.35,
+      "radiusY": 1.75,
+      "label": "Crosscourt Volley Bait"
+    },
+    "bisectorGeometry": {
+      "leftThreat": { "x": -4.115, "y": 10.2 },
+      "rightThreat": { "x": 4.115, "y": 7.5 },
+      "bisectorPoint": { "x": -0.25, "y": 4.2 }
+    },
+    "recoveryComparison": {
+      "trapRecoveryMeters": 1.6,
+      "optimalRecoveryMeters": 4.7,
+      "metricLabel": "Net-coverage lunge gap"
+    },
+    "breakdown": {
+      "headline": "Punish a net rusher who over-shades the crosscourt bisector.",
+      "whyTrapFails": "Djokovic is shading +1.3m right of center — any crosscourt pass travels straight into his forehand volley strike zone.",
+      "whyProWins": "Painting the ad sideline on the full slide steals 4.7 meters of lateral reach before Djokovic can even pivot left."
+    }
+  },
+  {
+    "id": "point-05",
+    "index": 5,
+    "title": "Beating the Tight Net Rush",
+    "matchLabel": "Anderson vs. Pella",
+    "tournament": "Wimbledon",
+    "year": 2019,
+    "surface": "grass",
+    "pillar": "shot_selection",
+    "difficultyTag": "Grass · Set 3, 4–5",
+    "videoSrc": "/clips/point-05.mp4",
+    "posterSrc": "/posters/point-05.jpg",
+    "videoAspectRatio": 1.7777777778,
+    "clipStartSec": 0.0,
+    "slowMoStartSec": 3.85,
+    "freezeTimeSec": 5.47,
+    "clipEndSec": 7.58,
+    "targetHalf": "near",
+    "strikerName": "Anderson",
+    "opponentName": "Pella",
+    "situationPrompt": "You're hitting from the far service box while Pella crowds tight on top of the net. A flat pass is a coin flip — what breaks his net position?",
+    "proWindowSec": 0.36,
+    "calibration": [
+      { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.285, "v": 0.342 } },
+      { "label": "far-left-singles", "court": { "x": -4.115, "y": 11.885 }, "video": { "u": 0.341, "v": 0.342 } },
+      { "label": "far-right-singles", "court": { "x": 4.115, "y": 11.885 }, "video": { "u": 0.686, "v": 0.342 } },
+      { "label": "far-right-doubles", "court": { "x": 5.485, "y": 11.885 }, "video": { "u": 0.744, "v": 0.342 } },
+      { "label": "near-left-doubles", "court": { "x": -5.485, "y": -11.885 }, "video": { "u": 0.100, "v": 0.873 } },
+      { "label": "near-left-singles", "court": { "x": -4.115, "y": -11.885 }, "video": { "u": 0.209, "v": 0.873 } },
+      { "label": "near-right-singles", "court": { "x": 4.115, "y": -11.885 }, "video": { "u": 0.824, "v": 0.874 } },
+      { "label": "near-right-doubles", "court": { "x": 5.485, "y": -11.885 }, "video": { "u": 0.934, "v": 0.874 } },
+      { "label": "near-service-t", "court": { "x": 0.0, "y": -6.4 }, "video": { "u": 0.516, "v": 0.681 } }
+    ],
+    "strikerPos": { "x": -1.35, "y": 5.0 },
+    "opponentPos": { "x": -0.15, "y": -3.9 },
+    "opponentMomentumTo": { "x": 0.0, "y": -1.8 },
+    "optimalZone": {
+      "center": { "x": -1.85, "y": -9.7 },
+      "radiusX": 1.65,
+      "radiusY": 1.7,
+      "label": "Deep Topspin Lob Target"
+    },
+    "actualLanding": { "x": -2.1, "y": -9.8 },
+    "optimalIntent": "heavy_high",
+    "trapZone": {
+      "center": { "x": 2.95, "y": -4.8 },
+      "radiusX": 1.3,
+      "radiusY": 1.65,
+      "label": "Flat Reflex-Volley Trap"
+    },
+    "recoveryComparison": {
+      "trapRecoveryMeters": 2.2,
+      "optimalRecoveryMeters": 6.4,
+      "metricLabel": "Overhead backpedal gap"
+    },
+    "breakdown": {
+      "headline": "Use vertical height when the volleyer steals horizontal angle.",
+      "whyTrapFails": "With Pella closing within 3 meters of the tape, any low flat drive into the right alley is a comfortable reflex volley winner.",
+      "whyProWins": "Lifting a pinpoint topspin lob over his outstretched left hand turns his aggressive net position into a helpless 6.4-meter backpedal."
+    }
+  },
+  {
+    "id": "point-06",
+    "index": 6,
+    "title": "Snapping the Baseline Recovery Sprint",
+    "matchLabel": "Alcaraz vs. Djokovic",
+    "tournament": "Madrid Open Semi-Final",
+    "year": 2022,
+    "surface": "clay",
+    "pillar": "wrong_foot",
+    "difficultyTag": "Clay · Set 2, 3–2, 30–30",
+    "videoSrc": "/clips/point-06.mp4",
+    "posterSrc": "/posters/point-06.jpg",
+    "videoAspectRatio": 1.7777777778,
+    "clipStartSec": 0.0,
+    "slowMoStartSec": 4.45,
+    "freezeTimeSec": 6.1,
+    "clipEndSec": 8.05,
+    "targetHalf": "near",
+    "strikerName": "Alcaraz",
+    "opponentName": "Djokovic",
+    "situationPrompt": "Djokovic is sprinting at full speed from deep behind the near baseline to cover the huge open left corner. Break his momentum.",
+    "proWindowSec": 0.4,
+    "calibration": [
+      { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.320, "v": 0.289 } },
+      { "label": "far-left-singles", "court": { "x": -4.115, "y": 11.885 }, "video": { "u": 0.365, "v": 0.289 } },
+      { "label": "far-right-singles", "court": { "x": 4.115, "y": 11.885 }, "video": { "u": 0.633, "v": 0.289 } },
+      { "label": "far-right-doubles", "court": { "x": 5.485, "y": 11.885 }, "video": { "u": 0.678, "v": 0.289 } },
+      { "label": "near-left-doubles", "court": { "x": -5.485, "y": -11.885 }, "video": { "u": 0.200, "v": 0.751 } },
+      { "label": "near-left-singles", "court": { "x": -4.115, "y": -11.885 }, "video": { "u": 0.278, "v": 0.751 } },
+      { "label": "near-right-singles", "court": { "x": 4.115, "y": -11.885 }, "video": { "u": 0.727, "v": 0.749 } },
+      { "label": "near-right-doubles", "court": { "x": 5.485, "y": -11.885 }, "video": { "u": 0.804, "v": 0.749 } },
+      { "label": "near-service-t", "court": { "x": 0.0, "y": -6.4 }, "video": { "u": 0.500, "v": 0.594 } }
+    ],
+    "strikerPos": { "x": -2.85, "y": 14.0 },
+    "opponentPos": { "x": 2.55, "y": -14.8 },
+    "opponentMomentumTo": { "x": -1.5, "y": -14.3 },
+    "optimalZone": {
+      "center": { "x": -1.35, "y": -3.1 },
+      "radiusX": 1.45,
+      "radiusY": 1.6,
+      "label": "Dead-Weight Short Drop Zone"
+    },
+    "actualLanding": { "x": -1.5, "y": -2.95 },
+    "optimalIntent": "drop_short",
+    "trapZone": {
+      "center": { "x": -3.05, "y": -9.8 },
+      "radiusX": 1.35,
+      "radiusY": 1.8,
+      "label": "Deep Open Ad Corner (Trap)"
+    },
+    "recoveryComparison": {
+      "trapRecoveryMeters": 5.1,
+      "optimalRecoveryMeters": 11.8,
+      "metricLabel": "Brake + sprint distance"
+    },
+    "breakdown": {
+      "headline": "Kill lateral speed by forcing a 90-degree emergency brake.",
+      "whyTrapFails": "Driving deep into the empty left corner feeds right into Djokovic's lateral sprint path — he will slide and neutralize it easily.",
+      "whyProWins": "Feathering a disguised drop shot 3 meters over the net forces Djokovic to slam on the brakes and sprint 11.8 meters forward from behind the baseline."
+    }
+  }
+]
