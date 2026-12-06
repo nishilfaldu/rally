@@ -300,7 +300,7 @@ export function CourtIQApp() {
             {/* Decision Controls Bar (Frozen) OR Sharp 2-Sentence Reveal Card */}
             {isReveal && currentResult ? (
               <section className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3.5 sm:p-4 flex flex-col gap-2.5 shadow-lg">
-                {/* Score, Verdict & Primary Next CTA Header (single-row on desktop even with Instant Read badge!) */}
+                {/* Score, Verdict & Primary Next CTA Header */}
                 <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
                   <div className="flex flex-col gap-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -377,42 +377,11 @@ export function CourtIQApp() {
                     </button>
                   </div>
                 </div>
-
-                {/* Sharp 2-Sentence Breakdown */}
-                <div className="flex flex-col gap-1.5">
-                  <h2 className="font-display text-sm sm:text-base font-bold text-white">
-                    {puzzle.breakdown.headline}
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs leading-relaxed">
-                    <div className="rounded-lg border border-[#FF4D5A]/25 bg-[#FF4D5A]/[0.06] px-3 py-2">
-                      <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF4D5A] mb-0.5">
-                        Why the obvious shot fails
-                      </span>
-                      <p className="text-slate-200">
-                        {puzzle.breakdown.whyTrapFails}
-                      </p>
-                    </div>
-                    <div className="rounded-lg border border-[#D4FF2A]/25 bg-[#D4FF2A]/[0.06] px-3 py-2">
-                      <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#D4FF2A] mb-0.5">
-                        Why the tour shot wins
-                      </span>
-                      <p className="text-slate-200">
-                        {puzzle.breakdown.whyProWins}
-                      </p>
-                    </div>
-                  </div>
-                </div>
               </section>
             ) : (
               /* Pre-reveal Decision Panel */
-              <section className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3.5 sm:p-4 flex flex-col gap-3">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm text-slate-200 leading-relaxed">
-                    {puzzle.situationPrompt}
-                  </p>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-slate-800/80">
+              <section className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3.5 sm:p-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   {/* Compact 3-pill Shot Intent selector (>= 44px touch targets) */}
                   <div className="flex flex-col gap-1.5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
@@ -477,7 +446,7 @@ export function CourtIQApp() {
             )}
           </div>
 
-          {/* Right Sidebar: Synced 2D Top-Down Court Radar + Match Context */}
+          {/* Right Sidebar: Synced 2D Top-Down Court Radar */}
           <aside className="lg:col-span-4 flex flex-col gap-3">
             <MiniCourtRadar
               puzzle={puzzle}
@@ -488,21 +457,6 @@ export function CourtIQApp() {
               canPick={isFrozen}
               onPickFromRadar={setPickedCourt}
             />
-
-            {/* Compact Telemetry Notes Card */}
-            <div className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3.5 flex flex-col gap-2">
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                <span>Tactical Cue</span>
-                <span className="text-slate-300">
-                  {puzzle.strikerName} to hit
-                </span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {isReveal
-                  ? `Watch the replay with Hawk-Eye overlays on or off — notice how ${puzzle.opponentName}'s weight and court geometry leave only one high-IQ answer.`
-                  : `Ignore the widest empty patch of court at first glance. Read ${puzzle.opponentName}'s footwork, depth, and recovery momentum before dropping your target pin.`}
-              </p>
-            </div>
           </aside>
         </div>
       </div>

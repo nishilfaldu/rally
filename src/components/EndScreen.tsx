@@ -280,30 +280,6 @@ export function EndScreen({
             </a>
           </div>
         </section>
-
-        {/* Live Dynamic Share Card Preview Strip */}
-        <section className="rounded-xl border border-slate-800/80 bg-[#0B111A] p-3.5 flex flex-col sm:flex-row items-center gap-4">
-          <a
-            href={ogPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-52 shrink-0 overflow-hidden rounded-lg border border-slate-800 hover:border-[#D4FF2A]/50 transition"
-          >
-            <img
-              src={ogPath}
-              alt="Dynamic CourtIQ score share card"
-              className="w-full h-auto block"
-            />
-          </a>
-          <div className="flex flex-col gap-1 text-center sm:text-left">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">
-              Live Dynamic Score Card (/api/og)
-            </span>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Your score, rating tier, 6-point emoji grid, and 3-pillar tactical breakdown rendered dynamically for social sharing.
-            </p>
-          </div>
-        </section>
       </div>
     </main>
   );
