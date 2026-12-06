@@ -110,18 +110,12 @@ export function EndScreen({
         {/* Post-Match Charting Sheet */}
         <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] p-6 sm:p-8 shadow-[0_12px_36px_rgba(20,34,27,0.06)] flex flex-col gap-7">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            {/* Score + NTRP Stamp */}
-            <div className="md:col-span-6 flex flex-col gap-3">
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-serif text-7xl sm:text-8xl font-normal tracking-[-0.03em] text-[#14221B] tabular-nums leading-none">
-                  {displayScore}
-                </span>
-                <span className="font-mono text-xl text-[#7B857E]">/ 100</span>
-              </div>
-
-              <span className="inline-flex items-center self-start rounded border border-[#163D2B]/30 bg-[#163D2B]/[0.07] px-3 py-1 font-mono text-sm font-semibold text-[#163D2B]">
-                {summary.tier.rating} {summary.tier.title}
+            {/* Score */}
+            <div className="md:col-span-6 flex items-baseline gap-2.5">
+              <span className="font-serif text-7xl sm:text-8xl font-normal tracking-[-0.03em] text-[#14221B] tabular-nums leading-none">
+                {displayScore}
               </span>
+              <span className="font-mono text-xl text-[#7B857E]">/ 100</span>
             </div>
 
             {/* 3-Pillar Charting Bars */}

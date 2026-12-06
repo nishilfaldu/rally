@@ -1,13 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Crosshair,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PUZZLES } from "@/data/puzzles";
-import { formatCourtTelemetry } from "@/lib/homography";
 import { scorePoint } from "@/lib/scoring";
 import { BroadcastCourtStage, type StagePhase } from "./BroadcastCourtStage";
 import { EndScreen } from "./EndScreen";
@@ -322,49 +317,17 @@ export function CourtIQApp() {
                   </div>
                 </div>
               </section>
-            ) : (
-              <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-4 py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="font-mono text-xs text-[#58645D] tabular-nums truncate">
-                    {isFrozen ? (
-                      pickedCourt ? (
-                        <span className="text-[#14221B] font-medium">
-                          {formatCourtTelemetry(pickedCourt, puzzle.targetHalf)}
-                        </span>
-                      ) : (
-                        <span>Click the court</span>
-                      )
-                    ) : (
-                      <span>Watching rally…</span>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    disabled={!isFrozen || !pickedCourt}
-                    onClick={handleLockIn}
-                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md px-5 py-2 text-sm font-medium transition shrink-0 ${
-                      isFrozen && pickedCourt
-                        ? "bg-[#163D2B] text-[#F7F5EF] hover:bg-[#1E5139] active:scale-[0.99] cursor-pointer"
-                        : "border border-[#D8D2C3] bg-[#ECE7DC] text-[#7B857E] cursor-not-allowed"
-                    }`}
-                  >
-                    {isFrozen ? (
-                      pickedCourt ? (
-                        <span>Lock In</span>
-                      ) : (
-                        <>
-                          <Crosshair className="h-4 w-4" />
-                          Pick Spot
-                        </>
-                      )
-                    ) : (
-                      <span>Lock In</span>
-                    )}
-                  </button>
-                </div>
-              </section>
-            )}
+            ) : isFrozen && pickedCourt ? (
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={handleLockIn}
+                  className="min-h-[44px] inline-flex items-center justify-center rounded-md bg-[#163D2B] px-6 py-2 text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] active:scale-[0.99] transition cursor-pointer"
+                >
+                  Lock In
+                </button>
+              </div>
+            ) : null}
           </div>
 
           {/* Right Sidebar: Coach's Charting Court Diagram */}

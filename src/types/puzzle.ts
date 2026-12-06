@@ -136,11 +136,6 @@ export interface PillarBreakdown {
 
 export interface MatchSummary {
   overallScore: number;
-  tier: {
-    rating: string;
-    title: string;
-    tagline: string;
-  };
   pillars: PillarBreakdown[];
   emojiGrid: string;
   gridCode: string; // e.g. "GGYGRG" for OG route

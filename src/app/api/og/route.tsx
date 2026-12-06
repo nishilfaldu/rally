@@ -13,7 +13,6 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
 
   const score = clampInt(searchParams.get("score"), 84);
-  const tier = (searchParams.get("tier") || "5.0 College Grinder").slice(0, 36);
   const rawGrid = (searchParams.get("grid") || "GGYGRG")
     .toUpperCase()
     .replace(/[^GYR]/g, "")
@@ -141,29 +140,7 @@ export async function GET(req: NextRequest) {
               </span>
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                padding: "8px 18px",
-                borderRadius: "6px",
-                backgroundColor: "rgba(22, 61, 43, 0.08)",
-                border: "1px solid rgba(22, 61, 43, 0.3)",
-                alignSelf: "flex-start",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "23px",
-                  fontWeight: 700,
-                  color: "#163D2B",
-                }}
-              >
-                {tier}
-              </span>
-            </div>
-
-            <div style={{ display: "flex", gap: "10px", marginTop: "4px" }}>
+            <div style={{ display: "flex", gap: "10px", marginTop: "8px" }}>
               {grid.map((code, idx) => {
                 const st = cellStyle(code);
                 return (

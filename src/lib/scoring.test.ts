@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   buildOgImagePath,
   buildShareText,
-  getTierForScore,
   scorePoint,
   summarizeMatch,
 } from "./scoring";
@@ -102,7 +101,7 @@ describe("scoring engine", () => {
     expect(res.score).toBeLessThan(90);
   });
 
-  it("summarizes 3 tactical pillars, tier, share text, and OG route", () => {
+  it("summarizes 3 tactical pillars, share text, and OG route", () => {
     const r1 = scorePoint(MOCK_PUZZLE, {
       puzzleId: "p1",
       pickedCourt: { x: -3.1, y: 10.2 },
@@ -138,8 +137,5 @@ describe("scoring engine", () => {
     const share = buildShareText(summary, "https://rally.tennis");
     expect(share).toContain("rally");
     expect(share).toContain(summary.emojiGrid);
-
-    expect(getTierForScore(92).rating).toBe("5.5+");
-    expect(getTierForScore(30).rating).toBe("3.0");
   });
 });

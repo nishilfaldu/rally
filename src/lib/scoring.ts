@@ -114,43 +114,6 @@ export function scorePoint(
   };
 }
 
-export function getTierForScore(score: number): MatchSummary["tier"] {
-  if (score >= 88) {
-    return {
-      rating: "5.5+",
-      title: "Tour Brain",
-      tagline: "You see two shots ahead before the ball even crosses the tape.",
-    };
-  }
-  if (score >= 74) {
-    return {
-      rating: "5.0",
-      title: "College Grinder",
-      tagline: "Disciplined patterns, sharp angles, rarely baited by open space.",
-    };
-  }
-  if (score >= 58) {
-    return {
-      rating: "4.5",
-      title: "Club Tactician",
-      tagline: "Solid court sense — a couple of pro disguises still caught your feet.",
-    };
-  }
-  if (score >= 42) {
-    return {
-      rating: "3.5",
-      title: "Weekend Warrior",
-      tagline:
-        "Solid instincts on a few reads, but pro disguises and open-court traps still pulled you off line.",
-    };
-  }
-  return {
-    rating: "3.0",
-    title: "Ball Basher",
-    tagline: "All gas, zero geometry. The pros feasted on your obvious targets.",
-  };
-}
-
 export function summarizeMatch(results: PointResult[]): MatchSummary {
   const count = results.length;
   const overallScore =
@@ -187,7 +150,6 @@ export function summarizeMatch(results: PointResult[]): MatchSummary {
 
   return {
     overallScore,
-    tier: getTierForScore(overallScore),
     pillars,
     emojiGrid,
     gridCode,
@@ -204,7 +166,7 @@ export function buildShareText(summary: MatchSummary, url: string): string {
     summary.pillars.find((p) => p.pillar === "shot_selection")?.score ?? 0;
 
   return [
-    `rally — ${summary.overallScore}/100 (${summary.tier.rating} ${summary.tier.title})`,
+    `rally — ${summary.overallScore}/100`,
     summary.emojiGrid,
     `Geometry ${g} · Wrong-Foot ${w} · Touch & Depth ${s}`,
     `Where would a pro hit it? ${url}`,
@@ -219,7 +181,6 @@ export function buildOgImagePath(summary: MatchSummary): string {
 
   const params = new URLSearchParams({
     score: String(summary.overallScore),
-    tier: `${summary.tier.rating} ${summary.tier.title}`,
     grid: summary.gridCode,
     g: String(g),
     w: String(w),

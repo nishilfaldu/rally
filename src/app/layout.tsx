@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     title: "rally — Where would a pro hit it?",
     description:
       "Six real rallies, paused the moment the ball is struck. Pick your shot.",
-    images: ["/api/og?score=88&tier=5.0+College+Grinder&grid=GGYGRG&g=92&w=85&s=87"],
+    images: ["/api/og?score=88&grid=GGYGRG&g=92&w=85&s=87"],
   },
   twitter: {
     card: "summary_large_image",
     title: "rally — Where would a pro hit it?",
     description:
       "Six real rallies, paused the moment the ball is struck. Pick your shot.",
-    images: ["/api/og?score=88&tier=5.0+College+Grinder&grid=GGYGRG&g=92&w=85&s=87"],
+    images: ["/api/og?score=88&grid=GGYGRG&g=92&w=85&s=87"],
   },
 };
 
