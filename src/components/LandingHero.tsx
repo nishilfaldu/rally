@@ -70,7 +70,7 @@ export function LandingHero({ onStart }: LandingHeroProps) {
       <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-4 border-b border-[#D8D2C3] flex items-center">
         <div className="flex items-center gap-2">
           <TennisBallIcon className="h-[18px] w-[18px]" />
-          <span className="font-serif text-xl font-medium tracking-tight text-[#14221B]">
+          <span className="text-xl font-semibold tracking-[-0.03em] text-[#14221B]">
             rally
           </span>
         </div>
@@ -81,9 +81,9 @@ export function LandingHero({ onStart }: LandingHeroProps) {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Typography Column */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-[-0.025em] leading-[1.04] text-[#14221B]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.035em] leading-[1.06] text-[#14221B]">
               Where would a pro{" "}
-              <span className="italic text-[#163D2B] whitespace-nowrap">hit it?</span>
+              <span className="text-[#163D2B] whitespace-nowrap">hit it?</span>
             </h1>
 
             <p className="text-[15px] sm:text-base text-[#49554E] leading-relaxed max-w-md">
@@ -94,7 +94,7 @@ export function LandingHero({ onStart }: LandingHeroProps) {
               <button
                 type="button"
                 onClick={onStart}
-                className="group inline-flex items-center gap-2.5 rounded-md bg-[#163D2B] px-6 py-3.5 text-sm font-medium tracking-wide text-[#F7F5EF] transition hover:bg-[#1E5139] active:scale-[0.99] cursor-pointer"
+                className="group inline-flex items-center gap-2.5 rounded-md bg-[#163D2B] px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] text-[#F7F5EF] transition hover:bg-[#1E5139] active:scale-[0.99] cursor-pointer"
               >
                 Start Match
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

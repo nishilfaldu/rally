@@ -162,12 +162,12 @@ export function CourtIQApp() {
               onClick={() =>
                 setScreen(screen === "review" ? "summary" : "landing")
               }
-              className="inline-flex items-center gap-2 font-serif text-lg font-medium tracking-tight text-[#14221B] hover:text-[#163D2B] transition cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 text-lg font-semibold tracking-[-0.03em] text-[#14221B] hover:text-[#163D2B] transition cursor-pointer shrink-0"
             >
               {screen === "review" ? (
                 <>
                   <ArrowLeft className="h-4 w-4 text-[#163D2B]" />
-                  <span className="font-sans text-sm font-medium">Score</span>
+                  <span className="text-sm font-medium tracking-normal">Score</span>
                 </>
               ) : (
                 <>
@@ -254,27 +254,19 @@ export function CourtIQApp() {
             {isReveal && currentResult ? (
               <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-baseline gap-3 font-mono tabular-nums min-w-0">
-                    <div className="flex items-baseline gap-1">
-                      <span
-                        className={`text-2xl font-semibold ${
-                          currentResult.score >= 82
-                            ? "text-[#163D2B]"
-                            : currentResult.score >= 50
-                              ? "text-[#8C661A]"
-                              : "text-[#B8442F]"
-                        }`}
-                      >
-                        +{currentResult.score}
-                      </span>
-                      <span className="text-xs text-[#7B857E]">/ 100</span>
-                    </div>
-
-                    <span className="text-xs text-[#58645D] truncate">
-                      {currentResult.distanceToOptimalMeters <= 0.6
-                        ? "Dead center"
-                        : `${currentResult.distanceToOptimalMeters.toFixed(1)}m off`}
+                  <div className="flex items-baseline gap-1 font-mono tabular-nums">
+                    <span
+                      className={`text-2xl font-semibold ${
+                        currentResult.score >= 82
+                          ? "text-[#163D2B]"
+                          : currentResult.score >= 50
+                            ? "text-[#8C661A]"
+                            : "text-[#B8442F]"
+                      }`}
+                    >
+                      +{currentResult.score}
                     </span>
+                    <span className="text-xs text-[#7B857E]">/ 100</span>
                   </div>
 
                   <button

@@ -92,7 +92,7 @@ export function EndScreen({
         <div className="flex items-center justify-between pb-3 border-b border-[#D8D2C3]">
           <div className="flex items-center gap-2">
             <TennisBallIcon className="h-[18px] w-[18px]" />
-            <span className="font-serif text-xl font-medium tracking-tight text-[#14221B]">
+            <span className="text-xl font-semibold tracking-[-0.03em] text-[#14221B]">
               rally
             </span>
           </div>
@@ -100,7 +100,7 @@ export function EndScreen({
           <button
             type="button"
             onClick={onReplayMatch}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#C9C2B2] bg-[#FCFBF8] px-3 py-1.5 font-mono text-xs font-medium text-[#14221B] hover:border-[#163D2B] hover:text-[#163D2B] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#C9C2B2] bg-[#FCFBF8] px-3 py-1.5 text-xs font-medium text-[#14221B] hover:border-[#163D2B] hover:text-[#163D2B] transition cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Play Again
@@ -112,7 +112,7 @@ export function EndScreen({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             {/* Score */}
             <div className="md:col-span-6 flex items-baseline gap-2.5">
-              <span className="font-serif text-7xl sm:text-8xl font-normal tracking-[-0.03em] text-[#14221B] tabular-nums leading-none">
+              <span className="text-7xl sm:text-8xl font-semibold tracking-[-0.04em] text-[#14221B] tabular-nums leading-none">
                 {displayScore}
               </span>
               <span className="font-mono text-xl text-[#7B857E]">/ 100</span>
@@ -122,11 +122,11 @@ export function EndScreen({
             <div className="md:col-span-6 rounded border border-[#E5E0D3] bg-[#F5F2EB] p-4 sm:p-5 flex flex-col gap-4">
               {summary.pillars.map((p) => (
                 <div key={p.pillar} className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-[#49554E] font-medium">
                       {p.label}
                     </span>
-                    <span className="text-[#14221B] font-semibold tabular-nums">
+                    <span className="font-mono text-[#14221B] font-semibold tabular-nums">
                       {p.score}
                     </span>
                   </div>
@@ -197,7 +197,7 @@ export function EndScreen({
             <button
               type="button"
               onClick={handleCopyResult}
-              className="inline-flex items-center gap-2 rounded-md border border-[#C9C2B2] bg-[#F5F2EB] px-4 py-2.5 font-mono text-xs font-medium text-[#14221B] hover:border-[#14221B] transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-md border border-[#C9C2B2] bg-[#F5F2EB] px-4 py-2.5 text-sm font-medium text-[#14221B] hover:border-[#14221B] transition cursor-pointer"
             >
               {copied ? (
                 <>
