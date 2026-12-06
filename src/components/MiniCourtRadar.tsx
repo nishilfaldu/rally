@@ -109,7 +109,7 @@ export function MiniCourtRadar({
   };
 
   return (
-    <div className="w-full max-w-[320px] lg:max-w-none mx-auto rounded-md border border-[#C9C2B2] bg-[#FCFBF8] p-1.5 shadow-[0_10px_30px_rgba(20,34,27,0.06)] flex flex-col gap-2">
+    <div className="w-full max-w-[320px] lg:max-w-none mx-auto rounded-md border border-[#C9C2B2] bg-[#FCFBF8] p-1.5 shadow-[0_10px_30px_rgba(20,34,27,0.06)]">
       <div className="relative flex items-center justify-center">
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
@@ -453,18 +453,6 @@ export function MiniCourtRadar({
           </g>
         </svg>
       </div>
-
-      {/* Reveal sprint comparison */}
-      {isReveal && (
-        <div className="flex items-center justify-between px-2 pb-1 font-mono text-[11px] tabular-nums">
-          <span className="text-[#B8442F]">
-            Trap {puzzle.recoveryComparison.trapRecoveryMeters.toFixed(1)}m
-          </span>
-          <span className="text-[#163D2B] font-semibold">
-            Pro {puzzle.recoveryComparison.optimalRecoveryMeters.toFixed(1)}m
-          </span>
-        </div>
-      )}
     </div>
   );
 }
