@@ -914,7 +914,7 @@ export function BroadcastCourtStage({
             </div>
           )}
 
-          {/* Top-Right Quick Controls */}
+          {/* Top-Right Video Controls */}
           <div
             className="absolute right-2.5 top-2.5 z-20 flex items-center gap-1.5"
             onClick={(e) => e.stopPropagation()}
@@ -939,6 +939,62 @@ export function BroadcastCourtStage({
                 <RotateCcw className="h-3 w-3" />
                 Replay
               </button>
+            )}
+
+            {isReveal && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleReplaySlowMoShot}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 sm:px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+                >
+                  <Rewind className="h-3 w-3" />
+                  Slow-Mo
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReplayFullReveal}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 sm:px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Full Clip
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (phase === "reveal_playing") {
+                      const v = videoRef.current;
+                      if (v) {
+                        v.pause();
+                        try {
+                          v.currentTime = puzzle.freezeTimeSec;
+                        } catch {
+                          // ignore
+                        }
+                        v.playbackRate = 1.0;
+                      }
+                      setPlaybackSpeed(0);
+                      setShowHud(true);
+                      onPhaseChange("reveal_done");
+                    } else {
+                      setShowHud((s) => !s);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 sm:px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#F5F2EB] hover:bg-[#163D2B] backdrop-blur-sm transition cursor-pointer"
+                >
+                  {phase === "reveal_playing" || !showHud ? (
+                    <>
+                      <Eye className="h-3 w-3 text-[#E2E852]" />
+                      Show HUD
+                    </>
+                  ) : (
+                    <>
+                      <EyeOff className="h-3 w-3" />
+                      Hide HUD
+                    </>
+                  )}
+                </button>
+              </>
             )}
 
             <button
@@ -994,66 +1050,6 @@ export function BroadcastCourtStage({
               {isOvertime ? "Overtime" : `${remainingSec.toFixed(1)}s`}
             </span>
           </div>
-        </div>
-      )}
-
-      {/* Reveal Playback Toolbar */}
-      {isReveal && (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleReplaySlowMoShot}
-              className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-3 py-2 sm:py-1.5 font-mono text-[11px] font-medium text-[#14221B] hover:border-[#163D2B] hover:text-[#163D2B] transition cursor-pointer"
-            >
-              <Rewind className="h-3.5 w-3.5" />
-              Slow-Mo
-            </button>
-            <button
-              type="button"
-              onClick={handleReplayFullReveal}
-              className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-3 py-2 sm:py-1.5 font-mono text-[11px] font-medium text-[#49554E] hover:border-[#14221B] hover:text-[#14221B] transition cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Full Clip
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (phase === "reveal_playing") {
-                const v = videoRef.current;
-                if (v) {
-                  v.pause();
-                  try {
-                    v.currentTime = puzzle.freezeTimeSec;
-                  } catch {
-                    // ignore
-                  }
-                  v.playbackRate = 1.0;
-                }
-                setPlaybackSpeed(0);
-                setShowHud(true);
-                onPhaseChange("reveal_done");
-              } else {
-                setShowHud((s) => !s);
-              }
-            }}
-            className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-3 py-2 sm:py-1.5 font-mono text-[11px] font-medium text-[#14221B] hover:border-[#265682] hover:text-[#265682] transition cursor-pointer"
-          >
-            {phase === "reveal_playing" || !showHud ? (
-              <>
-                <Eye className="h-3.5 w-3.5 text-[#265682]" />
-                Show HUD
-              </>
-            ) : (
-              <>
-                <EyeOff className="h-3.5 w-3.5" />
-                Hide HUD
-              </>
-            )}
-          </button>
         </div>
       )}
     </div>
