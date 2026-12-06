@@ -76,6 +76,10 @@ export function LandingHero({ onStart }: LandingHeroProps) {
                 <img
                   src={previewPuzzle.posterSrc}
                   alt="Australian Open 2017 Nadal vs Federer broadcast freeze frame"
+                  width={1280}
+                  height={720}
+                  fetchPriority="high"
+                  decoding="sync"
                   className="h-full w-full object-cover brightness-[0.94] contrast-[1.02]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101814]/45 via-transparent to-transparent" />
