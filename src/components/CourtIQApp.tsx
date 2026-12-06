@@ -253,41 +253,9 @@ export function CourtIQApp() {
             {/* Reveal Score Bar OR Decision Control Bar */}
             {isReveal && currentResult ? (
               <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-4 py-3">
-                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {currentResult.tookBait ? (
-                        <span className="inline-flex items-center rounded border border-[#B8442F]/35 bg-[#B8442F]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8442F]">
-                          Took the Bait
-                        </span>
-                      ) : currentResult.verdict === "tour_read" ? (
-                        <span className="inline-flex items-center rounded border border-[#163D2B]/35 bg-[#163D2B]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#163D2B]">
-                          Tour Read
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center rounded border border-[#A17924]/40 bg-[#A17924]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8C661A]">
-                          {currentResult.verdict === "close"
-                            ? "Close"
-                            : "Off Target"}
-                        </span>
-                      )}
-
-                      {currentResult.speedReadBonus && (
-                        <span className="inline-flex items-center rounded border border-[#D8D2C3] bg-[#F5F2EB] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#163D2B]">
-                          Quick Read
-                        </span>
-                      )}
-                    </div>
-
-                    <span className="font-mono text-[11px] text-[#58645D] tabular-nums">
-                      {currentResult.distanceToOptimalMeters <= 0.6
-                        ? "Dead center"
-                        : `${currentResult.distanceToOptimalMeters.toFixed(1)}m off`}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-4 shrink-0">
-                    <div className="flex items-baseline gap-1 font-mono tabular-nums">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-baseline gap-3 font-mono tabular-nums min-w-0">
+                    <div className="flex items-baseline gap-1">
                       <span
                         className={`text-2xl font-semibold ${
                           currentResult.score >= 82
@@ -302,19 +270,25 @@ export function CourtIQApp() {
                       <span className="text-xs text-[#7B857E]">/ 100</span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={handleNextPoint}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#163D2B] px-4 py-2 min-h-[44px] sm:min-h-[40px] text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] active:scale-[0.99] transition cursor-pointer shrink-0"
-                    >
-                      {screen === "review"
-                        ? "Back to Score"
-                        : pointIndex + 1 < PUZZLES.length
-                          ? "Next"
-                          : "Finish"}
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
+                    <span className="text-xs text-[#58645D] truncate">
+                      {currentResult.distanceToOptimalMeters <= 0.6
+                        ? "Dead center"
+                        : `${currentResult.distanceToOptimalMeters.toFixed(1)}m off`}
+                    </span>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={handleNextPoint}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#163D2B] px-4 py-2 min-h-[44px] sm:min-h-[40px] text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] active:scale-[0.99] transition cursor-pointer shrink-0"
+                  >
+                    {screen === "review"
+                      ? "Back to Score"
+                      : pointIndex + 1 < PUZZLES.length
+                        ? "Next"
+                        : "Finish"}
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
                 </div>
               </section>
             ) : isFrozen && pickedCourt ? (
