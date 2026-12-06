@@ -88,13 +88,19 @@ export function ScoreDialog({
       ? "https://rallyplay.vercel.app"
       : window.location.origin;
 
+  const shareText = useMemo(
+    () => buildShareText(summary, siteUrl),
+    [summary, siteUrl]
+  );
+
+  const shareXUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}`;
+
   const handleCopyResult = async () => {
-    const text = buildShareText(summary, siteUrl);
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(shareText);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = text;
+      ta.value = shareText;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
@@ -102,15 +108,6 @@ export function ScoreDialog({
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2200);
-  };
-
-  const handleShareX = () => {
-    const text = buildShareText(summary, siteUrl);
-    window.open(
-      `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
   };
 
   const gridColsClass =
@@ -213,14 +210,15 @@ export function ScoreDialog({
         {/* Share & Replay Actions */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-[#E5E0D3]">
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleShareX}
+            <a
+              href={shareXUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md bg-[#163D2B] px-4 py-2 min-h-[40px] text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] transition cursor-pointer"
             >
               <Share2 className="h-3.5 w-3.5" />
               Share on X
-            </button>
+            </a>
 
             <button
               type="button"
