@@ -504,8 +504,6 @@ export function BroadcastCourtStage({
               }
             : null;
 
-  const activeTelemetryPt = hoverCourt ?? pickedCourt;
-
   return (
     <div className="flex flex-col gap-2.5">
       {/* Main Broadcast 16:9 Film Plate */}
@@ -891,7 +889,7 @@ export function BroadcastCourtStage({
           )}
 
           {/* Top-Left Speed Pill */}
-          {(speedBadge || (isFrozenPickable && activeTelemetryPt)) && (
+          {(speedBadge || (isFrozenPickable && hoverCourt)) && (
             <div className="pointer-events-none absolute left-2.5 top-2.5 z-20 flex flex-wrap items-center gap-1.5">
               {speedBadge && (
                 <span
@@ -908,9 +906,9 @@ export function BroadcastCourtStage({
                 </span>
               )}
 
-              {isFrozenPickable && activeTelemetryPt && (
+              {isFrozenPickable && hoverCourt && (
                 <span className="hidden sm:inline-flex items-center rounded-[4px] border border-[#FCFBF8]/20 bg-[#14221B]/82 px-2 py-1 font-mono text-[10px] tracking-wider text-[#F5F2EB] backdrop-blur-sm tabular-nums">
-                  {formatCourtTelemetry(activeTelemetryPt, puzzle.targetHalf)}
+                  {formatCourtTelemetry(hoverCourt, puzzle.targetHalf)}
                 </span>
               )}
             </div>
@@ -959,18 +957,9 @@ export function BroadcastCourtStage({
 
           {/* Wrong-half click hint */}
           {wrongHalfHint && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-10 z-20 flex justify-center">
+            <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-3">
               <span className="rounded-[4px] border border-[#FCFBF8]/25 bg-[#14221B]/92 px-3 py-1.5 font-mono text-xs text-[#F5F2EB] shadow-md">
                 Click the highlighted {puzzle.targetHalf} court
-              </span>
-            </div>
-          )}
-
-          {/* Freeze prompt (disappears once user places a pin) */}
-          {isFrozenPickable && !pickedCourt && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-3">
-              <span className="rounded-[4px] border border-[#FCFBF8]/25 bg-[#14221B]/88 px-3 py-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-[#F5F2EB] backdrop-blur-sm shadow-sm">
-                Click the court to place your shot
               </span>
             </div>
           )}
@@ -1005,11 +994,6 @@ export function BroadcastCourtStage({
               {isOvertime ? "Overtime" : `${remainingSec.toFixed(1)}s`}
             </span>
           </div>
-          {activeTelemetryPt && (
-            <div className="sm:hidden font-mono text-[10px] text-[#265682] tabular-nums">
-              {formatCourtTelemetry(activeTelemetryPt, puzzle.targetHalf)}
-            </div>
-          )}
         </div>
       )}
 

@@ -5,7 +5,6 @@ import type {
   PointDecision,
   PointResult,
   PointVerdict,
-  ShotIntent,
   TacticalPillar,
   TacticalPuzzle,
   TargetZone,
@@ -14,28 +13,7 @@ import type {
 export const PILLAR_LABELS: Record<TacticalPillar, string> = {
   geometry: "Court Geometry",
   wrong_foot: "Wrong-Footing",
-  shot_selection: "Shot Selection",
-};
-
-export const INTENT_LABELS: Record<
-  ShotIntent,
-  { label: string; shortLabel: string; hint: string }
-> = {
-  drive: {
-    label: "Drive / Pace",
-    shortLabel: "Drive",
-    hint: "Penetrating flat or topspin strike",
-  },
-  drop_short: {
-    label: "Drop / Short",
-    shortLabel: "Drop / Short",
-    hint: "Disguised touch or short angle",
-  },
-  heavy_high: {
-    label: "Heavy High / Lob",
-    shortLabel: "High / Lob",
-    hint: "Shape, height, or defensive reset",
-  },
+  shot_selection: "Touch & Depth",
 };
 
 /**
@@ -58,9 +36,8 @@ export function ellipticalDistance(
 }
 
 /**
- * Evaluate a single tactical decision against the calibrated pro puzzle.
- * - Placement contributes up to 80 points (continuous meter & elliptical decay).
- * - Shot Intent contributes 20 points when matched, 6 points for adjacent intent, 0 for opposite.
+ * Evaluate a single tactical placement against the calibrated pro puzzle.
+ * - Pure court-placement score (0..100) via elliptical & Gaussian meter decay.
  * - Clicking inside the Trap Zone ("Took the Bait") caps score cleanly and flags `tookBait`.
  */
 export function scorePoint(
@@ -84,29 +61,24 @@ export function scorePoint(
 
   const tookBait = ellipTrap <= 1.15 && ellipOptimal > 1.05;
 
-  // Placement score (0..80)
-  let placementScore: number;
+  let rawScore: number;
   if (ellipOptimal <= 1.0) {
-    // Inside the pro target ellipse: 72 to 80
-    placementScore = Math.round(80 - ellipOptimal * 8);
+    // Inside the pro target ellipse: 90 to 100
+    rawScore = Math.round(100 - ellipOptimal * 10);
   } else {
-    // Crisp Gaussian decay outside the optimal zone (deliberately difficult)
+    // Crisp Gaussian decay outside the optimal zone
     const excessMeters = Math.max(
       0,
       distOptimal - Math.min(puzzle.optimalZone.radiusX, puzzle.optimalZone.radiusY)
     );
-    placementScore = Math.round(72 * Math.exp(-(excessMeters * excessMeters) / 6.8));
+    rawScore = Math.round(90 * Math.exp(-(excessMeters * excessMeters) / 6.8));
   }
 
-  // Shot intent score (0..20)
-  const intentMatched = decision.pickedIntent === puzzle.optimalIntent;
-  const intentScore = intentMatched ? 20 : 4;
-
-  let total = Math.max(0, Math.min(100, placementScore + intentScore));
+  let total = Math.max(0, Math.min(100, rawScore));
 
   // If the user explicitly clicked into the obvious casual trap, apply trap penalty
   if (tookBait) {
-    total = Math.min(total, intentMatched ? 34 : 22);
+    total = Math.min(total, 26);
   }
 
   let verdict: PointVerdict;
@@ -133,12 +105,9 @@ export function scorePoint(
     pillar: puzzle.pillar,
     decision,
     score: total,
-    placementScore,
-    intentScore,
     distanceToOptimalMeters: Number(distOptimal.toFixed(2)),
     distanceToTrapMeters: Number(distTrap.toFixed(2)),
     tookBait,
-    intentMatched,
     speedReadBonus,
     verdict,
     emoji,
@@ -237,7 +206,7 @@ export function buildShareText(summary: MatchSummary, url: string): string {
   return [
     `rally — ${summary.overallScore}/100 (${summary.tier.rating} ${summary.tier.title})`,
     summary.emojiGrid,
-    `Geometry ${g} · Wrong-Foot ${w} · Shot IQ ${s}`,
+    `Geometry ${g} · Wrong-Foot ${w} · Touch & Depth ${s}`,
     `Where would a pro hit it? ${url}`,
   ].join("\n");
 }

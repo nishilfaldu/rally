@@ -66,11 +66,10 @@ const MOCK_PUZZLE: TacticalPuzzle = {
 };
 
 describe("scoring engine", () => {
-  it("awards 100 for dead-center optimal placement and matched shot intent", () => {
+  it("awards 100 for dead-center optimal placement", () => {
     const res = scorePoint(MOCK_PUZZLE, {
       puzzleId: MOCK_PUZZLE.id,
       pickedCourt: { x: -3.1, y: 10.2 },
-      pickedIntent: "drive",
       decisionTimeSec: 4.2,
     });
     expect(res.score).toBe(100);
@@ -84,31 +83,29 @@ describe("scoring engine", () => {
     const res = scorePoint(MOCK_PUZZLE, {
       puzzleId: MOCK_PUZZLE.id,
       pickedCourt: { x: 3.0, y: 9.6 },
-      pickedIntent: "drive",
       decisionTimeSec: 5.0,
     });
     expect(res.tookBait).toBe(true);
     expect(res.verdict).toBe("took_bait");
-    expect(res.score).toBeLessThanOrEqual(34);
+    expect(res.score).toBeLessThanOrEqual(26);
     expect(res.emoji).toBe("🟥");
   });
 
-  it("penalizes wrong shot intent even with accurate placement", () => {
+  it("applies smooth Gaussian decay outside the optimal ellipse", () => {
     const res = scorePoint(MOCK_PUZZLE, {
       puzzleId: MOCK_PUZZLE.id,
-      pickedCourt: { x: -3.1, y: 10.2 },
-      pickedIntent: "drop_short",
+      pickedCourt: { x: -1.1, y: 9.2 },
       decisionTimeSec: 7.0,
     });
-    expect(res.intentMatched).toBe(false);
-    expect(res.score).toBe(84);
+    expect(res.tookBait).toBe(false);
+    expect(res.score).toBeGreaterThanOrEqual(50);
+    expect(res.score).toBeLessThan(90);
   });
 
   it("summarizes 3 tactical pillars, tier, share text, and OG route", () => {
     const r1 = scorePoint(MOCK_PUZZLE, {
       puzzleId: "p1",
       pickedCourt: { x: -3.1, y: 10.2 },
-      pickedIntent: "drive",
       decisionTimeSec: 4,
     });
     const r2 = scorePoint(
@@ -116,7 +113,6 @@ describe("scoring engine", () => {
       {
         puzzleId: "p2",
         pickedCourt: { x: -1.5, y: 8.5 },
-        pickedIntent: "drive",
         decisionTimeSec: 8,
       }
     );
@@ -125,7 +121,6 @@ describe("scoring engine", () => {
       {
         puzzleId: "p3",
         pickedCourt: { x: 3.1, y: 9.8 },
-        pickedIntent: "drop_short",
         decisionTimeSec: 9,
       }
     );

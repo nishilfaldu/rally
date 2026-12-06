@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
   const pillars = [
     { label: "COURT GEOMETRY", value: g, color: "#265682" },
     { label: "WRONG-FOOTING", value: w, color: "#163D2B" },
-    { label: "SHOT SELECTION", value: s, color: "#B8442F" },
+    { label: "TOUCH & DEPTH", value: s, color: "#B8442F" },
   ];
 
   return new ImageResponse(

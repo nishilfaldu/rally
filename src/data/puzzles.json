@@ -3,7 +3,7 @@
     "id": "point-01",
     "index": 1,
     "title": "The 26-Shot Angle Breaker",
-    "matchLabel": "Federer vs. Nadal",
+    "matchLabel": "Nadal vs. Federer",
     "tournament": "Australian Open Final",
     "year": 2017,
     "surface": "hard",
@@ -17,9 +17,9 @@
     "freezeTimeSec": 5.8,
     "clipEndSec": 7.75,
     "targetHalf": "far",
-    "strikerName": "Federer",
-    "opponentName": "Nadal",
-    "situationPrompt": "Deuce in the 5th set after 25 brutal shots. Nadal shades right-of-center protecting the line — where do you send Federer's forehand?",
+    "strikerName": "Nadal",
+    "opponentName": "Federer",
+    "situationPrompt": "Deuce in the 5th set after 25 brutal shots. Federer shades right-of-center protecting the line — where do you send Nadal's backhand?",
     "proWindowSec": 0.38,
     "calibration": [
       { "label": "far-left-doubles", "court": { "x": -5.485, "y": 11.885 }, "video": { "u": 0.271, "v": 0.268 } },
@@ -57,12 +57,12 @@
     "recoveryComparison": {
       "trapRecoveryMeters": 2.1,
       "optimalRecoveryMeters": 4.8,
-      "metricLabel": "Nadal sprint distance"
+      "metricLabel": "Federer sprint distance"
     },
     "breakdown": {
       "headline": "Attack the wider crosscourt geometry over the lower center tape.",
-      "whyTrapFails": "Going down the line crosses the highest part of the net directly into Nadal's recovering lefty forehand lane.",
-      "whyProWins": "Whipping sharp crosscourt clears the lower center strap and opens a 4.8-meter sprint off the far ad sideline that even Nadal cannot reach."
+      "whyTrapFails": "Going down the line crosses the highest part of the net directly into Federer's recovering backhand lane.",
+      "whyProWins": "Whipping sharp crosscourt clears the lower center strap and opens a 4.8-meter sprint off the far ad sideline."
     }
   },
   {

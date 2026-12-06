@@ -109,7 +109,6 @@ export interface TacticalPuzzle {
 export interface PointDecision {
   puzzleId: string;
   pickedCourt: CourtPoint;
-  pickedIntent: ShotIntent;
   decisionTimeSec: number;
 }
 
@@ -120,12 +119,9 @@ export interface PointResult {
   pillar: TacticalPillar;
   decision: PointDecision;
   score: number;
-  placementScore: number;
-  intentScore: number;
   distanceToOptimalMeters: number;
   distanceToTrapMeters: number;
   tookBait: boolean;
-  intentMatched: boolean;
   speedReadBonus: boolean;
   verdict: PointVerdict;
   emoji: "🟩" | "🟨" | "🟥";

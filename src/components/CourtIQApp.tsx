@@ -7,17 +7,16 @@ import {
   Crosshair,
 } from "lucide-react";
 import { PUZZLES } from "@/data/puzzles";
-import { INTENT_LABELS, scorePoint } from "@/lib/scoring";
+import { formatCourtTelemetry } from "@/lib/homography";
+import { scorePoint } from "@/lib/scoring";
 import { BroadcastCourtStage, type StagePhase } from "./BroadcastCourtStage";
 import { EndScreen } from "./EndScreen";
 import { LandingHero } from "./LandingHero";
 import { MiniCourtRadar } from "./MiniCourtRadar";
 import { TennisBallIcon } from "./TennisBallIcon";
-import type { CourtPoint, PointResult, ShotIntent } from "@/types/puzzle";
+import type { CourtPoint, PointResult } from "@/types/puzzle";
 
 type ScreenMode = "landing" | "playing" | "summary" | "review";
-
-const SHOT_INTENTS: ShotIntent[] = ["drive", "drop_short", "heavy_high"];
 
 export function CourtIQApp() {
   const [screen, setScreen] = useState<ScreenMode>("landing");
@@ -26,7 +25,6 @@ export function CourtIQApp() {
   const [isMuted, setIsMuted] = useState(true);
   const [hoverCourt, setHoverCourt] = useState<CourtPoint | null>(null);
   const [pickedCourt, setPickedCourt] = useState<CourtPoint | null>(null);
-  const [pickedIntent, setPickedIntent] = useState<ShotIntent>("drive");
   const [results, setResults] = useState<PointResult[]>([]);
   const [readElapsedSec, setReadElapsedSec] = useState(0);
   const [replayTrigger, setReplayTrigger] = useState(0);
@@ -68,7 +66,6 @@ export function CourtIQApp() {
     setPointIndex(0);
     setPickedCourt(null);
     setHoverCourt(null);
-    setPickedIntent("drive");
     setReadElapsedSec(0);
     setPhase("playing_fast");
     setReplayTrigger((n) => n + 1);
@@ -80,7 +77,6 @@ export function CourtIQApp() {
     const evaluated = scorePoint(puzzle, {
       puzzleId: puzzle.id,
       pickedCourt,
-      pickedIntent,
       decisionTimeSec: Number(readElapsedSec.toFixed(2)),
     });
     setResults((prev) => {
@@ -89,7 +85,7 @@ export function CourtIQApp() {
     });
     setHoverCourt(null);
     setPhase("reveal_frozen");
-  }, [phase, pickedCourt, pickedIntent, puzzle, readElapsedSec]);
+  }, [phase, pickedCourt, puzzle, readElapsedSec]);
 
   const handleNextPoint = useCallback(() => {
     if (screen === "review") {
@@ -100,7 +96,6 @@ export function CourtIQApp() {
       setPointIndex((idx) => idx + 1);
       setPickedCourt(null);
       setHoverCourt(null);
-      setPickedIntent("drive");
       setReadElapsedSec(0);
       setPhase("playing_fast");
       setReplayTrigger((n) => n + 1);
@@ -115,7 +110,6 @@ export function CourtIQApp() {
       const saved = results.find((r) => r.puzzleId === targetPuzzle.id);
       setPointIndex(idx);
       setPickedCourt(saved?.decision.pickedCourt ?? null);
-      setPickedIntent(saved?.decision.pickedIntent ?? targetPuzzle.optimalIntent);
       setHoverCourt(null);
       setPhase("reveal_done");
       setScreen("review");
@@ -294,14 +288,6 @@ export function CourtIQApp() {
                       {currentResult.distanceToOptimalMeters <= 0.6
                         ? "Dead center"
                         : `${currentResult.distanceToOptimalMeters.toFixed(1)}m off`}
-                      {!currentResult.intentMatched && (
-                        <>
-                          {" · "}
-                          <span className="text-[#8C661A]">
-                            Pro: {INTENT_LABELS[puzzle.optimalIntent].shortLabel}
-                          </span>
-                        </>
-                      )}
                     </span>
                   </div>
 
@@ -337,32 +323,20 @@ export function CourtIQApp() {
                 </div>
               </section>
             ) : (
-              <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] p-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div
-                    className="flex flex-wrap items-center gap-1.5"
-                    role="radiogroup"
-                    aria-label="Shot intent"
-                  >
-                    {SHOT_INTENTS.map((intent) => {
-                      const active = pickedIntent === intent;
-                      return (
-                        <button
-                          key={intent}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          onClick={() => setPickedIntent(intent)}
-                          className={`min-h-[44px] rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition cursor-pointer ${
-                            active
-                              ? "border-[#163D2B] bg-[#163D2B] text-[#F7F5EF]"
-                              : "border-[#D8D2C3] bg-[#F5F2EB] text-[#14221B] hover:border-[#9CA59E]"
-                          }`}
-                        >
-                          {INTENT_LABELS[intent].shortLabel}
-                        </button>
-                      );
-                    })}
+              <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-4 py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="font-mono text-xs text-[#58645D] tabular-nums truncate">
+                    {isFrozen ? (
+                      pickedCourt ? (
+                        <span className="text-[#14221B] font-medium">
+                          {formatCourtTelemetry(pickedCourt, puzzle.targetHalf)}
+                        </span>
+                      ) : (
+                        <span>Click the court</span>
+                      )
+                    ) : (
+                      <span>Watching rally…</span>
+                    )}
                   </div>
 
                   <button
@@ -381,11 +355,11 @@ export function CourtIQApp() {
                       ) : (
                         <>
                           <Crosshair className="h-4 w-4" />
-                          Click Court
+                          Pick Spot
                         </>
                       )
                     ) : (
-                      <span>Watching…</span>
+                      <span>Lock In</span>
                     )}
                   </button>
                 </div>

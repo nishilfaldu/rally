@@ -47,7 +47,6 @@ describe("calibrated pro tennis puzzles", () => {
       const best = scorePoint(p, {
         puzzleId: p.id,
         pickedCourt: p.optimalZone.center,
-        pickedIntent: p.optimalIntent,
         decisionTimeSec: 3.5,
       });
       expect(best.score).toBe(100);
@@ -57,7 +56,6 @@ describe("calibrated pro tennis puzzles", () => {
       const trap = scorePoint(p, {
         puzzleId: p.id,
         pickedCourt: p.trapZone.center,
-        pickedIntent: "drive",
         decisionTimeSec: 4.0,
       });
       expect(trap.tookBait).toBe(true);
