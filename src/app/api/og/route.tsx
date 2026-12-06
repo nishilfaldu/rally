@@ -321,16 +321,6 @@ export async function GET(req: NextRequest) {
           <span style={{ fontSize: "20px", color: "#94A3B8" }}>
             Freeze at contact. The obvious shot is a trap.
           </span>
-          <span
-            style={{
-              fontSize: "18px",
-              fontWeight: 700,
-              color: "#E2E8F0",
-              letterSpacing: "0.08em",
-            }}
-          >
-            HARD · CLAY · GRASS
-          </span>
         </div>
       </div>
     ),

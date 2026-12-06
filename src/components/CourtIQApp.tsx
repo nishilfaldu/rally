@@ -23,12 +23,6 @@ type ScreenMode = "landing" | "playing" | "summary" | "review";
 
 const SHOT_INTENTS: ShotIntent[] = ["drive", "drop_short", "heavy_high"];
 
-const SURFACE_BADGE = {
-  hard: "border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#38BDF8]",
-  clay: "border-orange-400/40 bg-orange-500/10 text-orange-300",
-  grass: "border-emerald-400/40 bg-emerald-500/10 text-emerald-300",
-} as const;
-
 export function CourtIQApp() {
   const [screen, setScreen] = useState<ScreenMode>("landing");
   const [pointIndex, setPointIndex] = useState(0);
@@ -214,11 +208,6 @@ export function CourtIQApp() {
                 <span className="hidden md:inline text-slate-400">
                   {" "}· {puzzle.tournament} {puzzle.year}
                 </span>
-              </span>
-              <span
-                className={`hidden sm:inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider shrink-0 ${SURFACE_BADGE[puzzle.surface]}`}
-              >
-                {puzzle.surface}
               </span>
             </div>
           </div>
