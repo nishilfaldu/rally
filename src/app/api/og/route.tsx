@@ -24,16 +24,16 @@ export async function GET(req: NextRequest) {
   const w = clampInt(searchParams.get("w"), 82);
   const s = clampInt(searchParams.get("s"), 84);
 
-  const cellColor = (c: string) => {
-    if (c === "G") return { bg: "#22C55E", border: "#4ADE80", label: "TOUR" };
-    if (c === "Y") return { bg: "#EAB308", border: "#FDE047", label: "CLOSE" };
-    return { bg: "#FF4D5A", border: "#FB7185", label: "BAIT" };
+  const cellStyle = (c: string) => {
+    if (c === "G") return { bg: "#163D2B", text: "#F7F5EF", label: "TOUR" };
+    if (c === "Y") return { bg: "#A17924", text: "#FCFBF8", label: "CLOSE" };
+    return { bg: "#B8442F", text: "#FCFBF8", label: "BAIT" };
   };
 
   const pillars = [
-    { label: "COURT GEOMETRY", value: g, color: "#38BDF8" },
-    { label: "WRONG-FOOTING", value: w, color: "#D4FF2A" },
-    { label: "SHOT SELECTION", value: s, color: "#22C55E" },
+    { label: "COURT GEOMETRY", value: g, color: "#265682" },
+    { label: "WRONG-FOOTING", value: w, color: "#163D2B" },
+    { label: "SHOT SELECTION", value: s, color: "#B8442F" },
   ];
 
   return new ImageResponse(
@@ -45,128 +45,96 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#070B10",
-          backgroundImage:
-            "radial-gradient(circle at 82% 20%, rgba(30, 116, 184, 0.34), transparent 52%), radial-gradient(circle at 18% 85%, rgba(212, 255, 42, 0.12), transparent 45%)",
-          color: "#F8FAFC",
+          backgroundColor: "#F5F2EB",
+          color: "#14221B",
           padding: "52px 60px",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        {/* Subtle decorative perspective court lines on right side */}
+        {/* Subtle architectural court linework on right */}
         <svg
-          width="460"
-          height="460"
-          viewBox="0 0 460 460"
+          width="440"
+          height="440"
+          viewBox="0 0 440 440"
           style={{
             position: "absolute",
             right: "36px",
-            top: "84px",
-            opacity: 0.18,
+            top: "92px",
+            opacity: 0.12,
           }}
         >
           <polygon
-            points="115,45 345,45 430,415 30,415"
+            points="110,40 330,40 410,400 30,400"
             fill="none"
-            stroke="#38BDF8"
+            stroke="#163D2B"
             strokeWidth="2.5"
           />
-          <line x1="150" y1="45" x2="88" y2="415" stroke="#38BDF8" strokeWidth="2" />
-          <line x1="310" y1="45" x2="372" y2="415" stroke="#38BDF8" strokeWidth="2" />
-          <line x1="78" y1="215" x2="382" y2="215" stroke="#D4FF2A" strokeWidth="2.5" />
-          <line x1="128" y1="125" x2="332" y2="125" stroke="#38BDF8" strokeWidth="1.5" />
-          <line x1="104" y1="315" x2="356" y2="315" stroke="#38BDF8" strokeWidth="1.5" />
-          <line x1="230" y1="125" x2="230" y2="315" stroke="#38BDF8" strokeWidth="1.5" />
-          <ellipse cx="170" cy="95" rx="34" ry="15" fill="rgba(212,255,42,0.35)" stroke="#D4FF2A" strokeWidth="2.5" />
+          <line x1="145" y1="40" x2="86" y2="400" stroke="#163D2B" strokeWidth="2" />
+          <line x1="295" y1="40" x2="354" y2="400" stroke="#163D2B" strokeWidth="2" />
+          <line x1="76" y1="210" x2="364" y2="210" stroke="#163D2B" strokeWidth="2.5" />
+          <line x1="124" y1="120" x2="316" y2="120" stroke="#163D2B" strokeWidth="1.5" />
+          <line x1="100" y1="305" x2="340" y2="305" stroke="#163D2B" strokeWidth="1.5" />
+          <line x1="220" y1="120" x2="220" y2="305" stroke="#163D2B" strokeWidth="1.5" />
         </svg>
 
-        {/* Top broadcast header */}
+        {/* Top header */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            borderBottom: "1px solid #D8D2C3",
+            paddingBottom: "20px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div
-              style={{
-                width: "16px",
-                height: "16px",
-                borderRadius: "999px",
-                backgroundColor: "#D4FF2A",
-              }}
-            />
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <svg width="26" height="26" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="#D8DF36" stroke="#163D2B" strokeWidth="1.75" />
+              <path d="M5.4 5.4C8.4 8.2 8.4 15.8 5.4 18.6" fill="none" stroke="#163D2B" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M18.6 5.4C15.6 8.2 15.6 15.8 18.6 18.6" fill="none" stroke="#163D2B" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
             <span
               style={{
                 fontSize: "34px",
-                fontWeight: 800,
-                letterSpacing: "-0.03em",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+                color: "#14221B",
               }}
             >
-              CourtIQ
+              rally
             </span>
-            <span
-              style={{
-                fontSize: "16px",
-                fontWeight: 600,
-                color: "#94A3B8",
-                letterSpacing: "0.14em",
-                marginLeft: "10px",
-              }}
-            >
-              PRO TENNIS TACTICAL TELEMETRY
-            </span>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "8px 18px",
-              borderRadius: "999px",
-              border: "1px solid rgba(212, 255, 42, 0.35)",
-              backgroundColor: "rgba(212, 255, 42, 0.1)",
-              color: "#D4FF2A",
-              fontSize: "16px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-            }}
-          >
-            6 REAL PRO RALLIES
           </div>
         </div>
 
-        {/* Center main score & telemetry */}
+        {/* Center score + 3-pillar card */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             gap: "48px",
-            marginTop: "10px",
           }}
         >
-          {/* Left: Big Score + Tier */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          {/* Left: Score + Tier + 6-Point Grid */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
               <span
                 style={{
-                  fontSize: "146px",
-                  fontWeight: 800,
+                  fontSize: "142px",
+                  fontWeight: 700,
                   lineHeight: 0.95,
-                  letterSpacing: "-0.05em",
-                  color: "#D4FF2A",
+                  letterSpacing: "-0.04em",
+                  color: "#14221B",
                 }}
               >
                 {score}
               </span>
               <span
                 style={{
-                  fontSize: "40px",
-                  fontWeight: 600,
-                  color: "#64748B",
+                  fontSize: "38px",
+                  fontWeight: 500,
+                  color: "#7B857E",
                 }}
               >
                 / 100
@@ -177,49 +145,46 @@ export async function GET(req: NextRequest) {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "12px",
-                padding: "10px 20px",
-                borderRadius: "12px",
-                backgroundColor: "rgba(15, 22, 32, 0.92)",
-                border: "1px solid rgba(148, 163, 184, 0.25)",
+                padding: "8px 18px",
+                borderRadius: "6px",
+                backgroundColor: "rgba(22, 61, 43, 0.08)",
+                border: "1px solid rgba(22, 61, 43, 0.3)",
                 alignSelf: "flex-start",
               }}
             >
               <span
                 style={{
-                  fontSize: "24px",
+                  fontSize: "23px",
                   fontWeight: 700,
-                  color: "#F8FAFC",
+                  color: "#163D2B",
                 }}
               >
                 {tier}
               </span>
             </div>
 
-            {/* 6-point Wordle grid */}
-            <div style={{ display: "flex", gap: "12px", marginTop: "6px" }}>
+            <div style={{ display: "flex", gap: "10px", marginTop: "4px" }}>
               {grid.map((code, idx) => {
-                const st = cellColor(code);
+                const st = cellStyle(code);
                 return (
                   <div
                     key={idx}
                     style={{
                       width: "66px",
                       height: "66px",
-                      borderRadius: "12px",
+                      borderRadius: "6px",
                       backgroundColor: st.bg,
-                      border: `2px solid ${st.border}`,
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: "#070B10",
+                      color: st.text,
                     }}
                   >
-                    <span style={{ fontSize: "13px", fontWeight: 800 }}>
+                    <span style={{ fontSize: "13px", fontWeight: 700 }}>
                       0{idx + 1}
                     </span>
-                    <span style={{ fontSize: "11px", fontWeight: 700 }}>
+                    <span style={{ fontSize: "11px", fontWeight: 600 }}>
                       {st.label}
                     </span>
                   </div>
@@ -228,30 +193,19 @@ export async function GET(req: NextRequest) {
             </div>
           </div>
 
-          {/* Right: 3-pillar stat card */}
+          {/* Right: 3-pillar bars */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "24px",
+              gap: "26px",
               width: "430px",
               padding: "32px",
-              borderRadius: "20px",
-              backgroundColor: "rgba(13, 20, 30, 0.92)",
-              border: "1px solid rgba(148, 163, 184, 0.2)",
+              borderRadius: "8px",
+              backgroundColor: "#FCFBF8",
+              border: "1px solid #D8D2C3",
             }}
           >
-            <div
-              style={{
-                fontSize: "15px",
-                fontWeight: 700,
-                color: "#94A3B8",
-                letterSpacing: "0.14em",
-              }}
-            >
-              TACTICAL SKILL BREAKDOWN
-            </div>
-
             {pillars.map((p) => (
               <div
                 key={p.label}
@@ -266,10 +220,10 @@ export async function GET(req: NextRequest) {
                 >
                   <span
                     style={{
-                      fontSize: "16px",
-                      fontWeight: 700,
-                      color: "#E2E8F0",
-                      letterSpacing: "0.06em",
+                      fontSize: "15px",
+                      fontWeight: 600,
+                      color: "#49554E",
+                      letterSpacing: "0.08em",
                     }}
                   >
                     {p.label}
@@ -277,8 +231,8 @@ export async function GET(req: NextRequest) {
                   <span
                     style={{
                       fontSize: "22px",
-                      fontWeight: 800,
-                      color: p.color,
+                      fontWeight: 700,
+                      color: "#14221B",
                     }}
                   >
                     {p.value}
@@ -287,9 +241,9 @@ export async function GET(req: NextRequest) {
                 <div
                   style={{
                     width: "100%",
-                    height: "12px",
-                    borderRadius: "999px",
-                    backgroundColor: "rgba(148, 163, 184, 0.16)",
+                    height: "10px",
+                    borderRadius: "2px",
+                    backgroundColor: "#E5E0D3",
                     overflow: "hidden",
                     display: "flex",
                   }}
@@ -298,7 +252,7 @@ export async function GET(req: NextRequest) {
                     style={{
                       width: `${p.value}%`,
                       height: "100%",
-                      borderRadius: "999px",
+                      borderRadius: "2px",
                       backgroundColor: p.color,
                     }}
                   />
@@ -314,12 +268,12 @@ export async function GET(req: NextRequest) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(148, 163, 184, 0.16)",
-            paddingTop: "20px",
+            borderTop: "1px solid #D8D2C3",
+            paddingTop: "18px",
           }}
         >
-          <span style={{ fontSize: "20px", color: "#94A3B8" }}>
-            Freeze at contact. The obvious shot is a trap.
+          <span style={{ fontSize: "20px", color: "#58645D" }}>
+            Six real rallies, paused the moment the ball is struck.
           </span>
         </div>
       </div>

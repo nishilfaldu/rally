@@ -14,6 +14,7 @@ import {
   buildShareText,
   summarizeMatch,
 } from "@/lib/scoring";
+import { TennisBallIcon } from "./TennisBallIcon";
 import type { PointResult, TacticalPuzzle } from "@/types/puzzle";
 
 interface EndScreenProps {
@@ -36,7 +37,7 @@ export function EndScreen({
   useEffect(() => {
     let rafId = 0;
     const target = summary.overallScore;
-    const duration = 700;
+    const duration = 650;
     const start = performance.now();
 
     const step = (now: number) => {
@@ -83,65 +84,65 @@ export function EndScreen({
   };
 
   const pillarColor = (pillar: string) => {
-    if (pillar === "geometry") return "bg-[#38BDF8]";
-    if (pillar === "wrong_foot") return "bg-[#D4FF2A]";
-    return "bg-[#22C55E]";
+    if (pillar === "geometry") return "bg-[#265682]";
+    if (pillar === "wrong_foot") return "bg-[#163D2B]";
+    return "bg-[#B8442F]";
   };
 
   return (
-    <main className="min-h-screen bg-telemetry-grid px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-center">
+    <main className="min-h-screen bg-[#F5F2EB] text-[#14221B] px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
       <div className="w-full max-w-4xl mx-auto flex flex-col gap-5">
         {/* Top Bar */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#D4FF2A] shadow-[0_0_12px_#D4FF2A]" />
-            <span className="font-display text-lg font-bold tracking-tight text-white">
-              Court<span className="text-[#D4FF2A]">IQ</span>
+        <div className="flex items-center justify-between pb-3 border-b border-[#D8D2C3]">
+          <div className="flex items-center gap-2">
+            <TennisBallIcon className="h-[18px] w-[18px]" />
+            <span className="font-serif text-xl font-medium tracking-tight text-[#14221B]">
+              rally
             </span>
           </div>
 
           <button
             type="button"
             onClick={onReplayMatch}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#0D141E] px-3 py-1.5 font-mono text-xs font-semibold text-slate-200 hover:border-[#D4FF2A]/60 hover:text-[#D4FF2A] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#C9C2B2] bg-[#FCFBF8] px-3 py-1.5 font-mono text-xs font-medium text-[#14221B] hover:border-[#163D2B] hover:text-[#163D2B] transition cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Play Again
           </button>
         </div>
 
-        {/* Score Card */}
-        <section className="rounded-2xl border border-slate-800/90 bg-[#0D141E]/95 p-5 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.65)] flex flex-col gap-6">
+        {/* Post-Match Charting Sheet */}
+        <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] p-6 sm:p-8 shadow-[0_12px_36px_rgba(20,34,27,0.06)] flex flex-col gap-7">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            {/* Score + Tier */}
+            {/* Score + NTRP Stamp */}
             <div className="md:col-span-6 flex flex-col gap-3">
               <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-7xl sm:text-8xl font-bold tracking-[-0.04em] text-[#D4FF2A] tabular-nums leading-none">
+                <span className="font-serif text-7xl sm:text-8xl font-normal tracking-[-0.03em] text-[#14221B] tabular-nums leading-none">
                   {displayScore}
                 </span>
-                <span className="font-mono text-2xl text-slate-500">/ 100</span>
+                <span className="font-mono text-xl text-[#7B857E]">/ 100</span>
               </div>
 
-              <span className="inline-flex items-center self-start rounded-xl border border-[#D4FF2A]/35 bg-[#D4FF2A]/10 px-3.5 py-1.5 font-display text-base sm:text-lg font-bold text-white">
+              <span className="inline-flex items-center self-start rounded border border-[#163D2B]/30 bg-[#163D2B]/[0.07] px-3 py-1 font-mono text-sm font-semibold text-[#163D2B]">
                 {summary.tier.rating} {summary.tier.title}
               </span>
             </div>
 
-            {/* 3-Pillar Bars */}
-            <div className="md:col-span-6 rounded-xl border border-slate-800 bg-[#070B10]/85 p-4 sm:p-5 flex flex-col gap-4">
+            {/* 3-Pillar Charting Bars */}
+            <div className="md:col-span-6 rounded border border-[#E5E0D3] bg-[#F5F2EB] p-4 sm:p-5 flex flex-col gap-4">
               {summary.pillars.map((p) => (
                 <div key={p.pillar} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-300 font-semibold">
+                    <span className="text-[#49554E] font-medium">
                       {p.label}
                     </span>
-                    <span className="text-white font-bold tabular-nums">
+                    <span className="text-[#14221B] font-semibold tabular-nums">
                       {p.score}
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800/90">
+                  <div className="h-1.5 w-full overflow-hidden rounded-[1px] bg-[#DDD7C9]">
                     <div
-                      className={`h-full rounded-full transition-all duration-700 ${pillarColor(p.pillar)}`}
+                      className={`h-full transition-all duration-700 ${pillarColor(p.pillar)}`}
                       style={{ width: `${p.score}%` }}
                     />
                   </div>
@@ -150,17 +151,23 @@ export function EndScreen({
             </div>
           </div>
 
-          {/* 6-Point Grid */}
-          <div className="flex flex-col gap-2.5 pt-2 border-t border-slate-800/80">
+          {/* 6-Point Set-Score Grid */}
+          <div className="pt-4 border-t border-[#E5E0D3]">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
               {results.map((r, idx) => {
                 const puzzle = puzzles[idx];
                 const tone =
                   r.verdict === "tour_read"
-                    ? "border-[#22C55E]/45 bg-[#22C55E]/12 hover:border-[#22C55E]"
+                    ? "border-[#163D2B]/35 bg-[#163D2B]/[0.06] hover:border-[#163D2B]"
                     : r.verdict === "close"
-                      ? "border-[#F59E0B]/45 bg-[#F59E0B]/12 hover:border-[#F59E0B]"
-                      : "border-[#FF4D5A]/45 bg-[#FF4D5A]/12 hover:border-[#FF4D5A]";
+                      ? "border-[#A17924]/40 bg-[#A17924]/[0.07] hover:border-[#A17924]"
+                      : "border-[#B8442F]/35 bg-[#B8442F]/[0.06] hover:border-[#B8442F]";
+                const scoreTone =
+                  r.verdict === "tour_read"
+                    ? "text-[#163D2B]"
+                    : r.verdict === "close"
+                      ? "text-[#8C661A]"
+                      : "text-[#B8442F]";
 
                 return (
                   <button
@@ -168,16 +175,16 @@ export function EndScreen({
                     type="button"
                     onClick={() => onInspectPoint(idx)}
                     aria-label={`Replay point ${idx + 1}: ${puzzle?.matchLabel}`}
-                    className={`group rounded-xl border p-3 text-left transition flex flex-col gap-1.5 cursor-pointer ${tone}`}
+                    className={`group rounded border p-3 text-left transition flex flex-col gap-1.5 cursor-pointer ${tone}`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
-                      <span className="font-bold">0{idx + 1}</span>
-                      <Play className="h-3 w-3 opacity-60 group-hover:opacity-100 group-hover:text-white transition" />
+                    <div className="flex items-center justify-between font-mono text-[10px] text-[#58645D]">
+                      <span className="font-semibold">0{idx + 1}</span>
+                      <Play className="h-3 w-3 opacity-55 group-hover:opacity-100 group-hover:text-[#14221B] transition" />
                     </div>
-                    <div className="font-mono text-2xl font-bold text-white tabular-nums leading-none">
+                    <div className={`font-mono text-2xl font-semibold tabular-nums leading-none ${scoreTone}`}>
                       {r.score}
                     </div>
-                    <div className="text-[11px] font-medium text-slate-300 truncate">
+                    <div className="text-[11px] font-medium text-[#49554E] truncate">
                       {puzzle?.matchLabel}
                     </div>
                   </button>
@@ -187,12 +194,12 @@ export function EndScreen({
           </div>
 
           {/* Share Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E5E0D3]">
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleShareX}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#D4FF2A] px-5 py-2.5 font-display text-sm font-bold text-[#070B10] shadow-[0_0_24px_rgba(212,255,42,0.2)] hover:bg-[#e1ff66] transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-md bg-[#163D2B] px-5 py-2.5 text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] transition cursor-pointer"
               >
                 <Share2 className="h-4 w-4" />
                 Share on X
@@ -201,11 +208,11 @@ export function EndScreen({
               <button
                 type="button"
                 onClick={handleCopyResult}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-md border border-[#C9C2B2] bg-[#F5F2EB] px-4 py-2.5 font-mono text-xs font-medium text-[#14221B] hover:border-[#14221B] transition cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#22C55E]" />
+                    <Check className="h-3.5 w-3.5 text-[#163D2B]" />
                     Copied
                   </>
                 ) : (
@@ -221,7 +228,7 @@ export function EndScreen({
               href={ogPath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#38BDF8] hover:text-sky-300 transition"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#265682] hover:underline transition"
             >
               Score Card
               <ExternalLink className="h-3.5 w-3.5" />

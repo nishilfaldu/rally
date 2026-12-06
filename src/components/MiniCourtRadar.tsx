@@ -14,34 +14,32 @@ interface MiniCourtRadarProps {
   onPickFromRadar?: (pt: CourtPoint) => void;
 }
 
+// Authentic, muted tour surface tones (DecoTurf, Terre Battue, Centre Court)
 const SURFACE_THEME = {
   hard: {
-    outer: "#13293D",
-    inner: "#1D4E89",
-    activeGlow: "rgba(56, 189, 248, 0.14)",
+    outer: "#2B465F",
+    inner: "#34628C",
+    activeGlow: "rgba(250, 248, 242, 0.14)",
   },
   clay: {
-    outer: "#4A2116",
-    inner: "#9C4327",
-    activeGlow: "rgba(251, 146, 60, 0.16)",
+    outer: "#7E3E29",
+    inner: "#B15739",
+    activeGlow: "rgba(250, 248, 242, 0.14)",
   },
   grass: {
-    outer: "#142B1B",
-    inner: "#2F6637",
-    activeGlow: "rgba(74, 222, 128, 0.14)",
+    outer: "#274B32",
+    inner: "#3D6E48",
+    activeGlow: "rgba(250, 248, 242, 0.14)",
   },
 } as const;
 
-// SVG coordinate mapping: court x in [-7.4, +7.4], y in [-18.2, +18.2]
-// Generous vertical span keeps deep baseline players (e.g., 3-4m behind baseline) and labels inside the frame.
-const X_SPAN = 7.4;
+const X_SPAN = 8.4;
 const Y_SPAN = 18.2;
-const SVG_W = 220;
-const SVG_H = 380;
+const SVG_W = 256;
+const SVG_H = 384;
 
 function toSvg(pt: CourtPoint): { x: number; y: number } {
   const x = ((pt.x + X_SPAN) / (2 * X_SPAN)) * SVG_W;
-  // +y is far baseline (top of radar), -y is near baseline (bottom of radar)
   const y = ((Y_SPAN - pt.y) / (2 * Y_SPAN)) * SVG_H;
   return { x, y };
 }
@@ -73,8 +71,8 @@ export function MiniCourtRadar({
   const brDoubles = toSvg({ x: DW, y: -L });
   const tlSingles = toSvg({ x: -SW, y: L });
   const brSingles = toSvg({ x: SW, y: -L });
-  const netLeft = toSvg({ x: -DW - 0.5, y: 0 });
-  const netRight = toSvg({ x: DW + 0.5, y: 0 });
+  const netLeft = toSvg({ x: -DW - 0.6, y: 0 });
+  const netRight = toSvg({ x: DW + 0.6, y: 0 });
   const farSvcL = toSvg({ x: -SW, y: S });
   const farSvcR = toSvg({ x: SW, y: S });
   const nearSvcL = toSvg({ x: -SW, y: -S });
@@ -111,16 +109,16 @@ export function MiniCourtRadar({
   };
 
   return (
-    <div className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3 flex flex-col gap-2.5">
+    <div className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] p-3 flex flex-col gap-2.5">
       <div className="relative flex items-center justify-center">
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
           onClick={handleSvgClick}
-          className={`w-full max-w-[186px] h-auto rounded-lg border border-slate-800/80 select-none ${
+          className={`w-full max-w-[244px] h-auto rounded-[3px] border border-[#C9C2B2] select-none ${
             canPick ? "cursor-crosshair" : "cursor-default"
           }`}
           role="img"
-          aria-label="Top-down 2D regulation tennis court radar"
+          aria-label="Top-down regulation tennis court charting diagram"
         >
           <defs>
             <marker
@@ -132,7 +130,7 @@ export function MiniCourtRadar({
               markerHeight="5"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF6B4A" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#F27A66" />
             </marker>
           </defs>
 
@@ -148,24 +146,26 @@ export function MiniCourtRadar({
             fill={theme.inner}
           />
 
-          {/* Active target half tint */}
-          <rect
-            x={activeBoxTop.x}
-            y={activeBoxTop.y}
-            width={activeBoxBot.x - activeBoxTop.x}
-            height={activeBoxBot.y - activeBoxTop.y}
-            fill={theme.activeGlow}
-          />
+          {/* Subtle active target half tint */}
+          {canPick && (
+            <rect
+              x={activeBoxTop.x}
+              y={activeBoxTop.y}
+              width={activeBoxBot.x - activeBoxTop.x}
+              height={activeBoxBot.y - activeBoxTop.y}
+              fill={theme.activeGlow}
+            />
+          )}
 
-          {/* Court lines */}
+          {/* Crisp regulation chalk court lines */}
           <rect
             x={tlDoubles.x}
             y={tlDoubles.y}
             width={brDoubles.x - tlDoubles.x}
             height={brDoubles.y - tlDoubles.y}
             fill="none"
-            stroke="rgba(255,255,255,0.55)"
-            strokeWidth="1.2"
+            stroke="rgba(252,251,248,0.62)"
+            strokeWidth="1.15"
           />
           <rect
             x={tlSingles.x}
@@ -173,33 +173,74 @@ export function MiniCourtRadar({
             width={brSingles.x - tlSingles.x}
             height={brSingles.y - tlSingles.y}
             fill="none"
-            stroke="rgba(255,255,255,0.85)"
-            strokeWidth="1.4"
+            stroke="rgba(252,251,248,0.92)"
+            strokeWidth="1.35"
           />
           <line
             x1={farSvcL.x}
             y1={farSvcL.y}
             x2={farSvcR.x}
             y2={farSvcR.y}
-            stroke="rgba(255,255,255,0.75)"
-            strokeWidth="1.2"
+            stroke="rgba(252,251,248,0.84)"
+            strokeWidth="1.15"
           />
           <line
             x1={nearSvcL.x}
             y1={nearSvcL.y}
             x2={nearSvcR.x}
             y2={nearSvcR.y}
-            stroke="rgba(255,255,255,0.75)"
-            strokeWidth="1.2"
+            stroke="rgba(252,251,248,0.84)"
+            strokeWidth="1.15"
           />
           <line
             x1={centerTop.x}
             y1={centerTop.y}
             x2={centerBot.x}
             y2={centerBot.y}
-            stroke="rgba(255,255,255,0.75)"
+            stroke="rgba(252,251,248,0.84)"
+            strokeWidth="1.15"
+          />
+          {/* Center service hash marks on baselines */}
+          <line
+            x1={centerTop.x}
+            y1={tlDoubles.y}
+            x2={centerTop.x}
+            y2={tlDoubles.y + 4}
+            stroke="rgba(252,251,248,0.9)"
             strokeWidth="1.2"
           />
+          <line
+            x1={centerTop.x}
+            y1={brDoubles.y - 4}
+            x2={centerTop.x}
+            y2={brDoubles.y}
+            stroke="rgba(252,251,248,0.9)"
+            strokeWidth="1.2"
+          />
+
+          {/* Legible court-length margin ticks (real charting detail) */}
+          {[
+            { y: L, txt: "11.9" },
+            { y: S, txt: "6.4" },
+            { y: 0, txt: "0" },
+            { y: -S, txt: "6.4" },
+            { y: -L, txt: "11.9" },
+          ].map((tk, i) => {
+            const pt = toSvg({ x: DW + 0.35, y: tk.y });
+            return (
+              <text
+                key={i}
+                x={pt.x + 3}
+                y={pt.y + 3.5}
+                fill="rgba(252,251,248,0.78)"
+                fontSize="10.5"
+                fontFamily="monospace"
+                fontWeight="500"
+              >
+                {tk.txt}
+              </text>
+            );
+          })}
 
           {/* Net line */}
           <line
@@ -207,15 +248,14 @@ export function MiniCourtRadar({
             y1={netLeft.y}
             x2={netRight.x}
             y2={netRight.y}
-            stroke="#D4FF2A"
-            strokeWidth="2"
-            strokeDasharray="4 3"
+            stroke="#F5F2EB"
+            strokeWidth="1.8"
+            strokeDasharray="3 2.5"
           />
 
           {/* Reveal Geometry Layers */}
           {isReveal && (
             <g>
-              {/* Optional bisector angle cone */}
               {puzzle.bisectorGeometry && (() => {
                 const lt = toSvg(puzzle.bisectorGeometry.leftThreat);
                 const rt = toSvg(puzzle.bisectorGeometry.rightThreat);
@@ -224,33 +264,33 @@ export function MiniCourtRadar({
                   <g>
                     <polygon
                       points={`${striker.x},${striker.y} ${lt.x},${lt.y} ${rt.x},${rt.y}`}
-                      fill="rgba(56, 189, 248, 0.14)"
-                      stroke="rgba(56, 189, 248, 0.45)"
-                      strokeWidth="1"
+                      fill="rgba(252, 251, 248, 0.12)"
+                      stroke="rgba(252, 251, 248, 0.35)"
+                      strokeWidth="0.9"
                     />
                     <line
                       x1={striker.x}
                       y1={striker.y}
                       x2={bp.x}
                       y2={bp.y}
-                      stroke="#38BDF8"
-                      strokeWidth="1.2"
+                      stroke="rgba(252, 251, 248, 0.55)"
+                      strokeWidth="1"
                       strokeDasharray="3 3"
                     />
                   </g>
                 );
               })()}
 
-              {/* Shot trajectory line from striker to actual landing */}
+              {/* Shot trajectory */}
               <line
                 x1={striker.x}
                 y1={striker.y}
                 x2={actualPt.x}
                 y2={actualPt.y}
-                stroke="#D4FF2A"
-                strokeWidth="1.6"
+                stroke="#E2E852"
+                strokeWidth="1.5"
                 strokeDasharray="4 3"
-                opacity="0.85"
+                opacity="0.9"
               />
 
               {/* Trap zone */}
@@ -259,95 +299,95 @@ export function MiniCourtRadar({
                 cy={trapCenter.y}
                 rx={scaleX(puzzle.trapZone.radiusX)}
                 ry={scaleY(puzzle.trapZone.radiusY)}
-                fill="rgba(255, 77, 90, 0.28)"
-                stroke="#FF4D5A"
-                strokeWidth="1.6"
+                fill="rgba(224, 90, 71, 0.30)"
+                stroke="#F27A66"
+                strokeWidth="1.5"
                 strokeDasharray="3 2"
               />
 
-              {/* Optimal zone */}
+              {/* Pro target zone */}
               <ellipse
                 cx={optCenter.x}
                 cy={optCenter.y}
                 rx={scaleX(puzzle.optimalZone.radiusX)}
                 ry={scaleY(puzzle.optimalZone.radiusY)}
-                fill="rgba(212, 255, 42, 0.30)"
-                stroke="#D4FF2A"
-                strokeWidth="1.8"
+                fill="rgba(226, 232, 82, 0.32)"
+                stroke="#E2E852"
+                strokeWidth="1.6"
               />
 
-              {/* Actual ball bounce dot */}
+              {/* Actual bounce dot */}
               <circle
                 cx={actualPt.x}
                 cy={actualPt.y}
-                r="3.8"
-                fill="#22C55E"
-                stroke="#FFFFFF"
+                r="3.4"
+                fill="#E2E852"
+                stroke="#14221B"
                 strokeWidth="1.2"
               />
 
-              {/* Opponent momentum arrow */}
+              {/* Opponent momentum */}
               <line
                 x1={opponent.x}
                 y1={opponent.y}
                 x2={opponentMom.x}
                 y2={opponentMom.y}
-                stroke="#FF6B4A"
-                strokeWidth="2.2"
+                stroke="#F27A66"
+                strokeWidth="2"
                 markerEnd="url(#radar-mom-arrow)"
               />
 
-              {/* Error distance connector */}
+              {/* Error connector */}
               {pickPt && (
                 <line
                   x1={pickPt.x}
                   y1={pickPt.y}
                   x2={optCenter.x}
                   y2={optCenter.y}
-                  stroke="#F8FAFC"
-                  strokeWidth="1.2"
+                  stroke="#FCFBF8"
+                  strokeWidth="1.1"
                   strokeDasharray="2 2"
-                  opacity="0.8"
+                  opacity="0.85"
                 />
               )}
             </g>
           )}
 
-          {/* Live hover reticle (synced with broadcast video!) */}
+          {/* Live hover reticle */}
           {hoverPt && canPick && (
-            <g opacity="0.85">
+            <g opacity="0.9">
               <circle
                 cx={hoverPt.x}
                 cy={hoverPt.y}
-                r="8"
-                fill="rgba(212, 255, 42, 0.18)"
-                stroke="#D4FF2A"
+                r="7.5"
+                fill="rgba(226, 232, 82, 0.22)"
+                stroke="#E2E852"
                 strokeWidth="1.2"
               />
-              <circle cx={hoverPt.x} cy={hoverPt.y} r="2.2" fill="#D4FF2A" />
+              <circle cx={hoverPt.x} cy={hoverPt.y} r="2" fill="#E2E852" />
             </g>
           )}
 
-          {/* User's dropped pin */}
+          {/* User pin */}
           {pickPt && (
             <g>
               <circle
                 cx={pickPt.x}
                 cy={pickPt.y}
-                r="6.5"
+                r="6"
                 fill={
                   isReveal && result?.tookBait
-                    ? "rgba(255, 77, 90, 0.35)"
-                    : "rgba(56, 189, 248, 0.3)"
+                    ? "rgba(224, 90, 71, 0.35)"
+                    : "rgba(252, 251, 248, 0.28)"
                 }
-                stroke={isReveal && result?.tookBait ? "#FF4D5A" : "#FFFFFF"}
-                strokeWidth="1.8"
+                stroke={isReveal && result?.tookBait ? "#F27A66" : "#FCFBF8"}
+                strokeWidth="1.7"
               />
               <circle
                 cx={pickPt.x}
                 cy={pickPt.y}
                 r="2.4"
-                fill={isReveal && result?.tookBait ? "#FF4D5A" : "#38BDF8"}
+                fill={isReveal && result?.tookBait ? "#F27A66" : "#FCFBF8"}
               />
             </g>
           )}
@@ -357,25 +397,25 @@ export function MiniCourtRadar({
             <circle
               cx={striker.x}
               cy={striker.y}
-              r="5.5"
-              fill="#D4FF2A"
-              stroke="#070B10"
-              strokeWidth="1.5"
+              r="5"
+              fill="#E2E852"
+              stroke="#14221B"
+              strokeWidth="1.4"
             />
             <text
-              x={Math.max(32, Math.min(SVG_W - 32, striker.x))}
+              x={Math.max(34, Math.min(SVG_W - 34, striker.x))}
               y={Math.max(
                 14,
                 Math.min(
                   SVG_H - 8,
-                  striker.y + (puzzle.targetHalf === "far" ? 16 : -10)
+                  striker.y + (puzzle.targetHalf === "far" ? 15 : -10)
                 )
               )}
               textAnchor="middle"
-              fill="#D4FF2A"
-              fontSize="8.5"
+              fill="#F5F2EB"
+              fontSize="8"
               fontFamily="monospace"
-              fontWeight="700"
+              fontWeight="600"
             >
               {puzzle.strikerName.toUpperCase()}
             </text>
@@ -386,25 +426,25 @@ export function MiniCourtRadar({
             <circle
               cx={opponent.x}
               cy={opponent.y}
-              r="5.5"
-              fill="#FF6B4A"
-              stroke="#070B10"
-              strokeWidth="1.5"
+              r="5"
+              fill="#E05A47"
+              stroke="#14221B"
+              strokeWidth="1.4"
             />
             <text
-              x={Math.max(36, Math.min(SVG_W - 36, opponent.x))}
+              x={Math.max(38, Math.min(SVG_W - 38, opponent.x))}
               y={Math.max(
                 14,
                 Math.min(
                   SVG_H - 8,
-                  opponent.y + (puzzle.targetHalf === "far" ? -10 : 16)
+                  opponent.y + (puzzle.targetHalf === "far" ? -10 : 15)
                 )
               )}
               textAnchor="middle"
-              fill="#FDA4AF"
-              fontSize="8.5"
+              fill="#FADCD6"
+              fontSize="8"
               fontFamily="monospace"
-              fontWeight="700"
+              fontWeight="600"
             >
               {puzzle.opponentName.toUpperCase()}
             </text>
@@ -414,11 +454,11 @@ export function MiniCourtRadar({
 
       {/* Reveal sprint comparison */}
       {isReveal && (
-        <div className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-[#070B10]/80 px-2.5 py-1.5 font-mono text-[11px] tabular-nums">
-          <span className="text-[#FF4D5A]">
+        <div className="flex items-center justify-between border-t border-[#E5E0D3] pt-2 px-1 font-mono text-[11px] tabular-nums">
+          <span className="text-[#B8442F]">
             Trap {puzzle.recoveryComparison.trapRecoveryMeters.toFixed(1)}m
           </span>
-          <span className="text-[#D4FF2A] font-semibold">
+          <span className="text-[#163D2B] font-semibold">
             Pro {puzzle.recoveryComparison.optimalRecoveryMeters.toFixed(1)}m
           </span>
         </div>

@@ -140,8 +140,8 @@ describe("scoring engine", () => {
     expect(og).toContain("/api/og?");
     expect(og).toContain("grid=");
 
-    const share = buildShareText(summary, "https://courtiq.app");
-    expect(share).toContain("CourtIQ");
+    const share = buildShareText(summary, "https://rally.tennis");
+    expect(share).toContain("rally");
     expect(share).toContain(summary.emojiGrid);
 
     expect(getTierForScore(92).rating).toBe("5.5+");

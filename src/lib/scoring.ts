@@ -235,10 +235,10 @@ export function buildShareText(summary: MatchSummary, url: string): string {
     summary.pillars.find((p) => p.pillar === "shot_selection")?.score ?? 0;
 
   return [
-    `CourtIQ — ${summary.overallScore}/100 (${summary.tier.rating} ${summary.tier.title})`,
+    `rally — ${summary.overallScore}/100 (${summary.tier.rating} ${summary.tier.title})`,
     summary.emojiGrid,
     `Geometry ${g} · Wrong-Foot ${w} · Shot IQ ${s}`,
-    `Can you beat the obvious trap? ${url}`,
+    `Where would a pro hit it? ${url}`,
   ].join("\n");
 }
 

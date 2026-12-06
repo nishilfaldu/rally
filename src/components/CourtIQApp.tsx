@@ -2,14 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
   Crosshair,
-  Flame,
-  Target,
-  Zap,
 } from "lucide-react";
 import { PUZZLES } from "@/data/puzzles";
 import { INTENT_LABELS, scorePoint } from "@/lib/scoring";
@@ -17,6 +12,7 @@ import { BroadcastCourtStage, type StagePhase } from "./BroadcastCourtStage";
 import { EndScreen } from "./EndScreen";
 import { LandingHero } from "./LandingHero";
 import { MiniCourtRadar } from "./MiniCourtRadar";
+import { TennisBallIcon } from "./TennisBallIcon";
 import type { CourtPoint, PointResult, ShotIntent } from "@/types/puzzle";
 
 type ScreenMode = "landing" | "playing" | "summary" | "review";
@@ -49,7 +45,6 @@ export function CourtIQApp() {
     );
   }, [results]);
 
-  // Decision clock during frozen phase; always resets when leaving frozen for replay
   useEffect(() => {
     if (phase === "playing_fast" || phase === "slow_mo") {
       setReadElapsedSec(0);
@@ -64,7 +59,6 @@ export function CourtIQApp() {
     return () => window.clearInterval(id);
   }, [phase, puzzle.id, replayTrigger]);
 
-  // Reset scroll offset on screen or point navigation so sticky header is always visible
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [screen, pointIndex]);
@@ -129,7 +123,6 @@ export function CourtIQApp() {
     [results]
   );
 
-  // Keyboard shortcut: Enter confirms lock-in or advances to next point
   useEffect(() => {
     if (screen !== "playing" && screen !== "review") return;
     const onKey = (e: KeyboardEvent) => {
@@ -170,77 +163,75 @@ export function CourtIQApp() {
   const isFrozen = phase === "frozen";
 
   return (
-    <main className="min-h-screen bg-telemetry-grid flex flex-col">
-      {/* Top Broadcast Telemetry Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070B10]/92 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
+    <main className="min-h-screen bg-[#F5F2EB] text-[#14221B] flex flex-col">
+      {/* Umpire Scoreboard Header */}
+      <header className="sticky top-0 z-30 border-b border-[#D8D2C3] bg-[#F5F2EB]/95 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() =>
                 setScreen(screen === "review" ? "summary" : "landing")
               }
-              className="inline-flex items-center gap-2 font-display text-base font-bold tracking-tight text-white hover:text-[#D4FF2A] transition cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 font-serif text-lg font-medium tracking-tight text-[#14221B] hover:text-[#163D2B] transition cursor-pointer shrink-0"
             >
               {screen === "review" ? (
                 <>
-                  <ArrowLeft className="h-4 w-4 text-[#D4FF2A]" />
-                  <span>Back to Score</span>
+                  <ArrowLeft className="h-4 w-4 text-[#163D2B]" />
+                  <span className="font-sans text-sm font-medium">Score</span>
                 </>
               ) : (
                 <>
-                  <span className="h-2 w-2 rounded-full bg-[#D4FF2A] shadow-[0_0_10px_#D4FF2A]" />
-                  <span>
-                    Court<span className="text-[#D4FF2A]">IQ</span>
-                  </span>
+                  <TennisBallIcon className="h-[17px] w-[17px]" />
+                  <span>rally</span>
                 </>
               )}
             </button>
 
-            <span className="h-4 w-px bg-slate-800 shrink-0" />
+            <span className="h-4 w-px bg-[#D8D2C3] shrink-0" />
 
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-mono text-xs font-bold text-[#D4FF2A] tabular-nums shrink-0">
-                0{puzzle.index} / 0{PUZZLES.length}
+              <span className="font-mono text-xs font-semibold text-[#163D2B] tabular-nums shrink-0">
+                0{puzzle.index}/0{PUZZLES.length}
               </span>
-              <span className="text-xs font-medium text-slate-200 truncate">
+              <span className="text-xs sm:text-[13px] font-medium text-[#14221B] truncate">
                 {puzzle.matchLabel}
-                <span className="hidden md:inline text-slate-400">
+                <span className="hidden md:inline font-normal text-[#58645D]">
                   {" "}· {puzzle.tournament} {puzzle.year}
                 </span>
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            {/* Compact segmented progress track */}
+          <div className="flex items-center gap-3.5 shrink-0">
+            {/* Segmented set-score pips */}
             <div className="hidden sm:flex items-center gap-1" aria-label="Match progress">
               {PUZZLES.map((p, i) => {
                 const done = results.find((r) => r.puzzleId === p.id);
                 const active = i === pointIndex;
                 const color = done
                   ? done.verdict === "tour_read"
-                    ? "bg-[#22C55E]"
+                    ? "bg-[#163D2B]"
                     : done.verdict === "close"
-                      ? "bg-[#F59E0B]"
-                      : "bg-[#FF4D5A]"
+                      ? "bg-[#A17924]"
+                      : "bg-[#B8442F]"
                   : active
-                    ? "bg-[#D4FF2A]"
-                    : "bg-slate-800";
+                    ? "bg-[#14221B]"
+                    : "bg-[#D8D2C3]";
                 return (
                   <span
                     key={p.id}
-                    className={`h-1.5 rounded-full transition-all ${
-                      active ? "w-6" : "w-3.5"
+                    className={`h-1.5 rounded-[1px] transition-all ${
+                      active ? "w-5" : "w-3"
                     } ${color}`}
                   />
                 );
               })}
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#0D141E] px-2.5 py-1 font-mono text-xs tabular-nums">
-              <span className="text-slate-400 mr-1.5">IQ</span>
-              <span className="font-bold text-white">
+            <div className="rounded border border-[#D8D2C3] bg-[#FCFBF8] px-2.5 py-1 font-mono text-xs tabular-nums">
+              <span className="text-[#58645D] mr-1.5">SCORE</span>
+              <span className="font-semibold text-[#14221B]">
                 {results.length > 0 ? runningScore : "—"}
               </span>
             </div>
@@ -249,11 +240,10 @@ export function CourtIQApp() {
       </header>
 
       {/* Main Content Stage */}
-      <div className="max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-4 flex-1 flex flex-col gap-3">
-        {/* Desktop 12-Col Grid: Broadcast Video (8 cols) + 2D Radar (4 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
-          {/* Left: Real Broadcast Video + Perspective Homography Overlay */}
-          <div className="lg:col-span-8 flex flex-col gap-2.5">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex-1 flex flex-col gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          {/* Left: Broadcast Video Plate + Controls */}
+          <div className="lg:col-span-8 flex flex-col gap-3">
             <BroadcastCourtStage
               puzzle={puzzle}
               phase={phase}
@@ -271,26 +261,22 @@ export function CourtIQApp() {
               startInReveal={screen === "review"}
             />
 
-            {/* Decision Controls Bar (Frozen) OR Sharp 2-Sentence Reveal Card */}
+            {/* Reveal Score Bar OR Decision Control Bar */}
             {isReveal && currentResult ? (
-              <section className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3.5 sm:p-4 flex flex-col gap-2.5 shadow-lg">
-                {/* Score, Verdict & Primary Next CTA Header */}
-                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+              <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] px-4 py-3">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
                   <div className="flex flex-col gap-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       {currentResult.tookBait ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF4D5A]/50 bg-[#FF4D5A]/15 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FF4D5A]">
-                          <AlertTriangle className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center rounded border border-[#B8442F]/35 bg-[#B8442F]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B8442F]">
                           Took the Bait
                         </span>
                       ) : currentResult.verdict === "tour_read" ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#22C55E]/50 bg-[#22C55E]/15 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#4ADE80]">
-                          <CheckCircle2 className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center rounded border border-[#163D2B]/35 bg-[#163D2B]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#163D2B]">
                           Tour Read
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FBBF24]">
-                          <Target className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center rounded border border-[#A17924]/40 bg-[#A17924]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8C661A]">
                           {currentResult.verdict === "close"
                             ? "Close"
                             : "Off Target"}
@@ -298,21 +284,20 @@ export function CourtIQApp() {
                       )}
 
                       {currentResult.speedReadBonus && (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-[#D4FF2A]/40 bg-[#D4FF2A]/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#D4FF2A]">
-                          <Zap className="h-3 w-3" />
-                          Instant
+                        <span className="inline-flex items-center rounded border border-[#D8D2C3] bg-[#F5F2EB] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#163D2B]">
+                          Quick Read
                         </span>
                       )}
                     </div>
 
-                    <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+                    <span className="font-mono text-[11px] text-[#58645D] tabular-nums">
                       {currentResult.distanceToOptimalMeters <= 0.6
                         ? "Dead center"
                         : `${currentResult.distanceToOptimalMeters.toFixed(1)}m off`}
                       {!currentResult.intentMatched && (
                         <>
                           {" · "}
-                          <span className="text-[#FBBF24]">
+                          <span className="text-[#8C661A]">
                             Pro: {INTENT_LABELS[puzzle.optimalIntent].shortLabel}
                           </span>
                         </>
@@ -320,26 +305,26 @@ export function CourtIQApp() {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-4 shrink-0">
                     <div className="flex items-baseline gap-1 font-mono tabular-nums">
                       <span
-                        className={`text-xl sm:text-2xl font-extrabold ${
+                        className={`text-2xl font-semibold ${
                           currentResult.score >= 82
-                            ? "text-[#D4FF2A]"
+                            ? "text-[#163D2B]"
                             : currentResult.score >= 50
-                              ? "text-[#F59E0B]"
-                              : "text-[#FF4D5A]"
+                              ? "text-[#8C661A]"
+                              : "text-[#B8442F]"
                         }`}
                       >
                         +{currentResult.score}
                       </span>
-                      <span className="text-xs text-slate-500">/ 100</span>
+                      <span className="text-xs text-[#7B857E]">/ 100</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={handleNextPoint}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#D4FF2A] px-4 py-2 min-h-[40px] font-display text-xs sm:text-sm font-bold text-[#070B10] shadow-[0_0_20px_rgba(212,255,42,0.22)] hover:bg-[#e1ff66] active:scale-[0.98] transition cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#163D2B] px-4 py-2 min-h-[44px] sm:min-h-[40px] text-sm font-medium text-[#F7F5EF] hover:bg-[#1E5139] active:scale-[0.99] transition cursor-pointer shrink-0"
                     >
                       {screen === "review"
                         ? "Back to Score"
@@ -352,8 +337,7 @@ export function CourtIQApp() {
                 </div>
               </section>
             ) : (
-              /* Pre-reveal Decision Panel */
-              <section className="rounded-xl border border-slate-800/90 bg-[#0D141E] p-3">
+              <section className="rounded-md border border-[#D8D2C3] bg-[#FCFBF8] p-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div
                     className="flex flex-wrap items-center gap-1.5"
@@ -369,10 +353,10 @@ export function CourtIQApp() {
                           role="radio"
                           aria-checked={active}
                           onClick={() => setPickedIntent(intent)}
-                          className={`min-h-[44px] rounded-lg border px-3.5 py-2.5 font-mono text-xs font-semibold transition cursor-pointer ${
+                          className={`min-h-[44px] rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition cursor-pointer ${
                             active
-                              ? "border-[#D4FF2A] bg-[#D4FF2A]/15 text-[#D4FF2A]"
-                              : "border-slate-700/80 bg-[#070B10] text-slate-300 hover:border-slate-500 hover:text-white"
+                              ? "border-[#163D2B] bg-[#163D2B] text-[#F7F5EF]"
+                              : "border-[#D8D2C3] bg-[#F5F2EB] text-[#14221B] hover:border-[#9CA59E]"
                           }`}
                         >
                           {INTENT_LABELS[intent].shortLabel}
@@ -385,18 +369,15 @@ export function CourtIQApp() {
                     type="button"
                     disabled={!isFrozen || !pickedCourt}
                     onClick={handleLockIn}
-                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-display text-sm font-bold transition shrink-0 ${
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md px-5 py-2 text-sm font-medium transition shrink-0 ${
                       isFrozen && pickedCourt
-                        ? "bg-[#D4FF2A] text-[#070B10] shadow-[0_0_24px_rgba(212,255,42,0.25)] hover:bg-[#e1ff66] active:scale-[0.98] cursor-pointer"
-                        : "border border-slate-800 bg-slate-900/70 text-slate-500 cursor-not-allowed"
+                        ? "bg-[#163D2B] text-[#F7F5EF] hover:bg-[#1E5139] active:scale-[0.99] cursor-pointer"
+                        : "border border-[#D8D2C3] bg-[#ECE7DC] text-[#7B857E] cursor-not-allowed"
                     }`}
                   >
                     {isFrozen ? (
                       pickedCourt ? (
-                        <>
-                          <Flame className="h-4 w-4" />
-                          Lock In
-                        </>
+                        <span>Lock In</span>
                       ) : (
                         <>
                           <Crosshair className="h-4 w-4" />
@@ -412,7 +393,7 @@ export function CourtIQApp() {
             )}
           </div>
 
-          {/* Right Sidebar: Synced 2D Top-Down Court Radar */}
+          {/* Right Sidebar: Coach's Charting Court Diagram */}
           <aside className="lg:col-span-4 flex flex-col gap-3">
             <MiniCourtRadar
               puzzle={puzzle}
