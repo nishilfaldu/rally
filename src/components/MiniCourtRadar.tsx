@@ -14,34 +14,31 @@ interface MiniCourtRadarProps {
   onPickFromRadar?: (pt: CourtPoint) => void;
 }
 
-// Authentic, muted tour surface tones (DecoTurf, Terre Battue, Centre Court)
 const SURFACE_THEME = {
-  hard: {
-    outer: "#2B465F",
-    inner: "#34628C",
-    activeGlow: "rgba(250, 248, 242, 0.14)",
-  },
-  clay: {
-    outer: "#7E3E29",
-    inner: "#B15739",
-    activeGlow: "rgba(250, 248, 242, 0.14)",
-  },
-  grass: {
-    outer: "#274B32",
-    inner: "#3D6E48",
-    activeGlow: "rgba(250, 248, 242, 0.14)",
-  },
+  hard: { outer: "#2B465F", inner: "#34628C", activeGlow: "rgba(250, 248, 242, 0.14)" },
+  clay: { outer: "#7E3E29", inner: "#B15739", activeGlow: "rgba(250, 248, 242, 0.14)" },
+  grass: { outer: "#274B32", inner: "#3D6E48", activeGlow: "rgba(250, 248, 242, 0.14)" },
 } as const;
 
+/** Court-plane bounds (meters) mapped onto the 256×384 SVG canvas. */
 const X_SPAN = 8.4;
 const Y_SPAN = 18.2;
 const SVG_W = 256;
 const SVG_H = 384;
 
+const LENGTH_TICKS = [
+  { y: COURT.HALF_LENGTH, label: "11.9" },
+  { y: COURT.SERVICE_LINE, label: "6.4" },
+  { y: 0, label: "0" },
+  { y: -COURT.SERVICE_LINE, label: "6.4" },
+  { y: -COURT.HALF_LENGTH, label: "11.9" },
+] as const;
+
 function toSvg(pt: CourtPoint): { x: number; y: number } {
-  const x = ((pt.x + X_SPAN) / (2 * X_SPAN)) * SVG_W;
-  const y = ((Y_SPAN - pt.y) / (2 * Y_SPAN)) * SVG_H;
-  return { x, y };
+  return {
+    x: ((pt.x + X_SPAN) / (2 * X_SPAN)) * SVG_W,
+    y: ((Y_SPAN - pt.y) / (2 * Y_SPAN)) * SVG_H,
+  };
 }
 
 function scaleX(meters: number): number {
@@ -52,6 +49,49 @@ function scaleY(meters: number): number {
   return (meters / (2 * Y_SPAN)) * SVG_H;
 }
 
+function RadarPlayerMarker({
+  position,
+  name,
+  fill,
+  labelFill,
+  labelOffsetY,
+}: {
+  position: { x: number; y: number };
+  name: string;
+  fill: string;
+  labelFill: string;
+  labelOffsetY: number;
+}) {
+  return (
+    <g>
+      <circle
+        cx={position.x}
+        cy={position.y}
+        r="5"
+        fill={fill}
+        stroke="#14221B"
+        strokeWidth="1.4"
+      />
+      <text
+        x={Math.max(36, Math.min(SVG_W - 36, position.x))}
+        y={Math.max(14, Math.min(SVG_H - 8, position.y + labelOffsetY))}
+        textAnchor="middle"
+        fill={labelFill}
+        fontSize="8.5"
+        fontFamily="var(--font-plus-jakarta), sans-serif"
+        fontWeight="600"
+        letterSpacing="0.06em"
+      >
+        {name.toUpperCase()}
+      </text>
+    </g>
+  );
+}
+
+/**
+ * Interactive top-down ITF court diagram showing players, target half,
+ * user shot pin, and (on reveal) pro/trap zones + opponent momentum vector.
+ */
 export function MiniCourtRadar({
   puzzle,
   hoverCourt,
@@ -62,10 +102,7 @@ export function MiniCourtRadar({
   onPickFromRadar,
 }: MiniCourtRadarProps) {
   const theme = SURFACE_THEME[puzzle.surface];
-  const L = COURT.HALF_LENGTH;
-  const S = COURT.SERVICE_LINE;
-  const SW = COURT.SINGLES_HALF_WIDTH;
-  const DW = COURT.DOUBLES_HALF_WIDTH;
+  const { HALF_LENGTH: L, SERVICE_LINE: S, SINGLES_HALF_WIDTH: SW, DOUBLES_HALF_WIDTH: DW } = COURT;
 
   const tlDoubles = toSvg({ x: -DW, y: L });
   const brDoubles = toSvg({ x: DW, y: -L });
@@ -80,14 +117,12 @@ export function MiniCourtRadar({
   const centerTop = toSvg({ x: 0, y: S });
   const centerBot = toSvg({ x: 0, y: -S });
 
-  const activeBoxTop =
-    puzzle.targetHalf === "far"
-      ? toSvg({ x: -SW, y: L })
-      : toSvg({ x: -SW, y: 0 });
-  const activeBoxBot =
-    puzzle.targetHalf === "far"
-      ? toSvg({ x: SW, y: 0 })
-      : toSvg({ x: SW, y: -L });
+  const activeBoxTop = toSvg(
+    puzzle.targetHalf === "far" ? { x: -SW, y: L } : { x: -SW, y: 0 }
+  );
+  const activeBoxBot = toSvg(
+    puzzle.targetHalf === "far" ? { x: SW, y: 0 } : { x: SW, y: -L }
+  );
 
   const striker = toSvg(puzzle.strikerPos);
   const opponent = toSvg(puzzle.opponentPos);
@@ -98,14 +133,18 @@ export function MiniCourtRadar({
   const hoverPt = hoverCourt ? toSvg(hoverCourt) : null;
   const pickPt = pickedCourt ? toSvg(pickedCourt) : null;
 
+  const tookBait = isReveal && Boolean(result?.tookBait);
+
   const handleSvgClick = (e: React.MouseEvent<SVGSVGElement>) => {
     if (!canPick || !onPickFromRadar) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
-    const courtX = nx * (2 * X_SPAN) - X_SPAN;
-    const courtY = Y_SPAN - ny * (2 * Y_SPAN);
-    onPickFromRadar(clampToTargetHalf({ x: courtX, y: courtY }, puzzle.targetHalf));
+    const courtPt: CourtPoint = {
+      x: nx * (2 * X_SPAN) - X_SPAN,
+      y: Y_SPAN - ny * (2 * Y_SPAN),
+    };
+    onPickFromRadar(clampToTargetHalf(courtPt, puzzle.targetHalf));
   };
 
   return (
@@ -134,10 +173,8 @@ export function MiniCourtRadar({
             </marker>
           </defs>
 
-          {/* Outer surround */}
+          {/* Court surround & surface */}
           <rect x="0" y="0" width={SVG_W} height={SVG_H} fill={theme.outer} />
-
-          {/* Main court surface */}
           <rect
             x={tlDoubles.x}
             y={tlDoubles.y}
@@ -146,7 +183,7 @@ export function MiniCourtRadar({
             fill={theme.inner}
           />
 
-          {/* Subtle active target half tint */}
+          {/* Active target-half highlight */}
           {canPick && (
             <rect
               x={activeBoxTop.x}
@@ -157,7 +194,7 @@ export function MiniCourtRadar({
             />
           )}
 
-          {/* Crisp regulation chalk court lines */}
+          {/* Regulation ITF chalk lines */}
           <rect
             x={tlDoubles.x}
             y={tlDoubles.y}
@@ -176,57 +213,16 @@ export function MiniCourtRadar({
             stroke="rgba(252,251,248,0.92)"
             strokeWidth="1.35"
           />
-          <line
-            x1={farSvcL.x}
-            y1={farSvcL.y}
-            x2={farSvcR.x}
-            y2={farSvcR.y}
-            stroke="rgba(252,251,248,0.84)"
-            strokeWidth="1.15"
-          />
-          <line
-            x1={nearSvcL.x}
-            y1={nearSvcL.y}
-            x2={nearSvcR.x}
-            y2={nearSvcR.y}
-            stroke="rgba(252,251,248,0.84)"
-            strokeWidth="1.15"
-          />
-          <line
-            x1={centerTop.x}
-            y1={centerTop.y}
-            x2={centerBot.x}
-            y2={centerBot.y}
-            stroke="rgba(252,251,248,0.84)"
-            strokeWidth="1.15"
-          />
-          {/* Center service hash marks on baselines */}
-          <line
-            x1={centerTop.x}
-            y1={tlDoubles.y}
-            x2={centerTop.x}
-            y2={tlDoubles.y + 4}
-            stroke="rgba(252,251,248,0.9)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1={centerTop.x}
-            y1={brDoubles.y - 4}
-            x2={centerTop.x}
-            y2={brDoubles.y}
-            stroke="rgba(252,251,248,0.9)"
-            strokeWidth="1.2"
-          />
+          <line x1={farSvcL.x} y1={farSvcL.y} x2={farSvcR.x} y2={farSvcR.y} stroke="rgba(252,251,248,0.84)" strokeWidth="1.15" />
+          <line x1={nearSvcL.x} y1={nearSvcL.y} x2={nearSvcR.x} y2={nearSvcR.y} stroke="rgba(252,251,248,0.84)" strokeWidth="1.15" />
+          <line x1={centerTop.x} y1={centerTop.y} x2={centerBot.x} y2={centerBot.y} stroke="rgba(252,251,248,0.84)" strokeWidth="1.15" />
+          <line x1={centerTop.x} y1={tlDoubles.y} x2={centerTop.x} y2={tlDoubles.y + 4} stroke="rgba(252,251,248,0.9)" strokeWidth="1.2" />
+          <line x1={centerTop.x} y1={brDoubles.y - 4} x2={centerTop.x} y2={brDoubles.y} stroke="rgba(252,251,248,0.9)" strokeWidth="1.2" />
+          <line x1={netLeft.x} y1={netLeft.y} x2={netRight.x} y2={netRight.y} stroke="#F5F2EB" strokeWidth="1.8" strokeDasharray="3 2.5" />
 
-          {/* Legible court-length margin ticks (real charting detail) */}
-          {[
-            { y: L, txt: "11.9" },
-            { y: S, txt: "6.4" },
-            { y: 0, txt: "0" },
-            { y: -S, txt: "6.4" },
-            { y: -L, txt: "11.9" },
-          ].map((tk, i) => {
-            const pt = toSvg({ x: DW + 0.35, y: tk.y });
+          {/* Court-length distance ticks (meters from net) */}
+          {LENGTH_TICKS.map((tick, i) => {
+            const pt = toSvg({ x: DW + 0.35, y: tick.y });
             return (
               <text
                 key={i}
@@ -237,23 +233,12 @@ export function MiniCourtRadar({
                 fontFamily="var(--font-ibm-plex-mono), monospace"
                 fontWeight="500"
               >
-                {tk.txt}
+                {tick.label}
               </text>
             );
           })}
 
-          {/* Net line */}
-          <line
-            x1={netLeft.x}
-            y1={netLeft.y}
-            x2={netRight.x}
-            y2={netRight.y}
-            stroke="#F5F2EB"
-            strokeWidth="1.8"
-            strokeDasharray="3 2.5"
-          />
-
-          {/* Reveal Geometry Layers */}
+          {/* Reveal zones, trajectory & opponent momentum */}
           {isReveal && (
             <g>
               {puzzle.bisectorGeometry && (() => {
@@ -281,7 +266,6 @@ export function MiniCourtRadar({
                 );
               })()}
 
-              {/* Shot trajectory */}
               <line
                 x1={striker.x}
                 y1={striker.y}
@@ -292,8 +276,6 @@ export function MiniCourtRadar({
                 strokeDasharray="4 3"
                 opacity="0.9"
               />
-
-              {/* Trap zone */}
               <ellipse
                 cx={trapCenter.x}
                 cy={trapCenter.y}
@@ -304,8 +286,6 @@ export function MiniCourtRadar({
                 strokeWidth="1.5"
                 strokeDasharray="3 2"
               />
-
-              {/* Pro target zone */}
               <ellipse
                 cx={optCenter.x}
                 cy={optCenter.y}
@@ -315,8 +295,6 @@ export function MiniCourtRadar({
                 stroke="#E2E852"
                 strokeWidth="1.6"
               />
-
-              {/* Actual bounce dot */}
               <circle
                 cx={actualPt.x}
                 cy={actualPt.y}
@@ -325,8 +303,6 @@ export function MiniCourtRadar({
                 stroke="#14221B"
                 strokeWidth="1.2"
               />
-
-              {/* Opponent momentum */}
               <line
                 x1={opponent.x}
                 y1={opponent.y}
@@ -336,8 +312,6 @@ export function MiniCourtRadar({
                 strokeWidth="2"
                 markerEnd="url(#radar-mom-arrow)"
               />
-
-              {/* Error connector */}
               {pickPt && (
                 <line
                   x1={pickPt.x}
@@ -368,89 +342,40 @@ export function MiniCourtRadar({
             </g>
           )}
 
-          {/* User pin */}
+          {/* User shot pin */}
           {pickPt && (
             <g>
               <circle
                 cx={pickPt.x}
                 cy={pickPt.y}
                 r="6"
-                fill={
-                  isReveal && result?.tookBait
-                    ? "rgba(224, 90, 71, 0.35)"
-                    : "rgba(252, 251, 248, 0.28)"
-                }
-                stroke={isReveal && result?.tookBait ? "#F27A66" : "#FCFBF8"}
+                fill={tookBait ? "rgba(224, 90, 71, 0.35)" : "rgba(252, 251, 248, 0.28)"}
+                stroke={tookBait ? "#F27A66" : "#FCFBF8"}
                 strokeWidth="1.7"
               />
               <circle
                 cx={pickPt.x}
                 cy={pickPt.y}
                 r="2.4"
-                fill={isReveal && result?.tookBait ? "#F27A66" : "#FCFBF8"}
+                fill={tookBait ? "#F27A66" : "#FCFBF8"}
               />
             </g>
           )}
 
-          {/* Striker marker */}
-          <g>
-            <circle
-              cx={striker.x}
-              cy={striker.y}
-              r="5"
-              fill="#E2E852"
-              stroke="#14221B"
-              strokeWidth="1.4"
-            />
-            <text
-              x={Math.max(34, Math.min(SVG_W - 34, striker.x))}
-              y={Math.max(
-                14,
-                Math.min(
-                  SVG_H - 8,
-                  striker.y + (puzzle.targetHalf === "far" ? 15 : -10)
-                )
-              )}
-              textAnchor="middle"
-              fill="#F5F2EB"
-              fontSize="8.5"
-              fontFamily="var(--font-plus-jakarta), sans-serif"
-              fontWeight="600"
-              letterSpacing="0.06em"
-            >
-              {puzzle.strikerName.toUpperCase()}
-            </text>
-          </g>
-
-          {/* Opponent marker */}
-          <g>
-            <circle
-              cx={opponent.x}
-              cy={opponent.y}
-              r="5"
-              fill="#E05A47"
-              stroke="#14221B"
-              strokeWidth="1.4"
-            />
-            <text
-              x={Math.max(38, Math.min(SVG_W - 38, opponent.x))}
-              y={Math.max(
-                14,
-                Math.min(
-                  SVG_H - 8,
-                  opponent.y + (puzzle.targetHalf === "far" ? -10 : 15)
-                )
-              )}
-              textAnchor="middle"
-              fill="#FADCD6"
-              fontSize="8.5"
-              fontFamily="var(--font-plus-jakarta), sans-serif"
-              fontWeight="600"
-              letterSpacing="0.06em"
-            >
-              {puzzle.opponentName.toUpperCase()}
-            </text>
-          </g>
+          <RadarPlayerMarker
+            position={striker}
+            name={puzzle.strikerName}
+            fill="#E2E852"
+            labelFill="#F5F2EB"
+            labelOffsetY={puzzle.targetHalf === "far" ? 15 : -10}
+          />
+          <RadarPlayerMarker
+            position={opponent}
+            name={puzzle.opponentName}
+            fill="#E05A47"
+            labelFill="#FADCD6"
+            labelOffsetY={puzzle.targetHalf === "far" ? -10 : 15}
+          />
         </svg>
       </div>
     </div>

@@ -1,5 +1,5 @@
-import { CourtIQApp } from "@/components/CourtIQApp";
+import { RallyApp } from "@/components/RallyApp";
 
 export default function HomePage() {
-  return <CourtIQApp />;
+  return <RallyApp />;
 }
