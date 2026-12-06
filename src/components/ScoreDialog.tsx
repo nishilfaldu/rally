@@ -84,7 +84,9 @@ export function ScoreDialog({
   }, [summary.overallScore]);
 
   const siteUrl =
-    typeof window === "undefined" ? "https://rally.tennis" : window.location.origin;
+    typeof window === "undefined"
+      ? "https://rallyplay.vercel.app"
+      : window.location.origin;
 
   const handleCopyResult = async () => {
     const text = buildShareText(summary, siteUrl);

@@ -2,7 +2,7 @@
 
 Play six real pro tennis rallies, paused right before the shot. Click where you'd hit it, lock in, and see what the pro actually did.
 
-**Live:** https://rally-ten-gamma.vercel.app
+**Live:** https://rallyplay.vercel.app
 
 ## How it works
 
