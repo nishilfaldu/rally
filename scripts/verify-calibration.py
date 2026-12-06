@@ -120,6 +120,8 @@ def main():
         pid = p["id"]
         frame_path = f"scripts/frames/{pid}/p0.0.png"
         if not os.path.exists(frame_path):
+            frame_path = f"public/posters/{pid}.jpg"
+        if not os.path.exists(frame_path):
             print(f"Missing {frame_path}")
             continue
 
