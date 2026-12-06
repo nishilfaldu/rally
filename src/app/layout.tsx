@@ -26,6 +26,7 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: "kDnzE_2so3kr2uexmHWo3Ap510PkRkuaWDUSvNS7A3w" },
   title: {
     default: SITE_TITLE,
     template: "%s · rally",
